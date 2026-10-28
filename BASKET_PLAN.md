@@ -17,7 +17,7 @@ Food track (priority #1): see Obsidian `GameDev-Plan/05 Income Track.md`.
 ## FPC decision (locked)
 
 - Current: `addons/fpc/` = Colormatic Studios Quality Godot First Person
-  Controller v2 (MIT). Used by `test_scenarios/basket_field/basket_field.tscn`.
+  Controller v2 (MIT). Used by `play_scenarios/court_01/court_01.tscn`.
 - Verdict: crappy but ships MVP. Do NOT update it. Replace later with own rewrite.
 - Addon policy: `addons/` stays git-ignored / standalone (binaries, works as-is).
   Exception: FPC is script-like, so the rewrite gets versioned in-project as
@@ -44,7 +44,7 @@ Bot: 3-state machine only (chase → grab → shoot with miss chance). No GOAP i
    - `config/name="Basket Multi"` in project.godot — already done
    - Update `README.md` (currently says "boat simulator") → Basket Multi
    - Delete commented-out preloads in `main.gd` + dead `mission_data` dict
-   - Wire `basket_field.tscn` as play scene in `main.gd` (stop booting directly)
+   - Wire `court_01.tscn` as play scene in `main.gd` (stop booting directly)
    - Smoke: `godot --headless --path . --import` and menu→play→summary loop
 
 2. **Assets + ambiente (week 2, 13–24 oct):**

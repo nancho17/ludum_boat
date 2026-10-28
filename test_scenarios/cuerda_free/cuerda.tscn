@@ -1,7 +1,7 @@
 [gd_scene load_steps=25 format=4 uid="uid://b2u4ni5g8u3fh"]
 
 [ext_resource type="Script" uid="uid://cvc1hee57vh4a" path="res://test_scenarios/cuerda_free/cuerda.gd" id="1_op2v7"]
-[ext_resource type="Environment" uid="uid://i18reu5ancuj" path="res://general/intro_enviroment.tres" id="2_45tyv"]
+[ext_resource type="Environment" uid="uid://i18reu5ancuj" path="res://general/env/court_enviroment.tres" id="2_45tyv"]
 [ext_resource type="PackedScene" uid="uid://dmdrhxqohmn7t" path="res://general/cuerda/cuerda_facil.tscn" id="3_ix85l"]
 [ext_resource type="Shader" uid="uid://hplknvfbihej" path="res://play_scenarios/grid_protos.gdshader" id="4_vv5l4"]
 
