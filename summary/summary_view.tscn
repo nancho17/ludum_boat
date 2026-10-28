@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://summary/summary_view.gd" id="1_summary"]
+
+[node name="SummaryView" type="Node3D"]
+script = ExtResource("1_summary")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431, 0.090196, 0.117647, 1)
+
+[node name="Center" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "TIME'S UP"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="CanvasLayer/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Best: 0"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/Center/VBox"]
+layout_mode = 2
+theme_type_variation = &"ButtonMenu"
+text = "Play again"
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/Center/VBox"]
+layout_mode = 2
+theme_type_variation = &"ButtonMenu"
+text = "Main menu"

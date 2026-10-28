@@ -13,7 +13,7 @@ content_margin_bottom = 10.0
 font_size = 125
 font_color = Color(0, 0, 0, 1)
 
-[node name="MainMenu" type="Node"]
+[node name="MainMenu" type="Node3D"]
 script = ExtResource("1_d3a7t")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
@@ -53,7 +53,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_4ucjh")
 
 [node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Vbox/MarginContainer/PanelContainer"]
 layout_mode = 2
-text = "Boat simulator"
+text = "Basket Multi"
 label_settings = SubResource("LabelSettings_whgls")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -66,17 +66,7 @@ size_flags_vertical = 4
 [node name="PlayButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer"]
 layout_mode = 2
 theme_type_variation = &"ButtonMenu"
-text = "New Game"
-
-[node name="Continue" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"ButtonMenu"
-text = "Continue"
-
-[node name="SettingsButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"ButtonMenu"
-text = "Settings"
+text = "Play"
 
 [node name="QuitButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer"]
 layout_mode = 2

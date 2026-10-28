@@ -75,7 +75,7 @@ func _super_automated_launch():
 		basket_pupet.apply_launch_to(left_holder.global_position ,target_score.global_position)
 
 func _launch_to_aim():
-	if basket_pupet.is_linked:
+	if basket_pupet and basket_pupet.is_linked:
 		launch_gameplay_force = min(launch_gameplay_force,MAX_TIME_FORCE)
 		print("_launch_to_aim")
 		left_mesh_material.albedo_color = Color.YELLOW_GREEN
@@ -87,6 +87,9 @@ func _launch_to_aim():
 		basket_pupet.apply_launch_to(left_holder.global_position ,position_to)
 
 func _grab_ball():
+	if not basket_pupet:
+		return
+		
 	if basket_pupet.is_linked:
 		print("grab")
 		basket_pupet.released()

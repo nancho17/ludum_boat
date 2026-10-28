@@ -8,11 +8,15 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Basket Multi"
-run/main_scene="uid://ce72qflh8f7t3"
-config/features=PackedStringArray("4.5", "Forward Plus")
+run/main_scene="uid://dp3jpjmldqxdr"
+config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=200
 config/icon="res://icon.svg"
 

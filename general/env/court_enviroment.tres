@@ -1,4 +1,4 @@
-[gd_resource type="Environment" load_steps=4 format=3 uid="uid://i18reu5ancuj"]
+[gd_resource type="Environment" format=3 uid="uid://i18reu5ancuj"]
 
 [ext_resource type="Texture2D" uid="uid://ds88uk8tjoyv0" path="res://play_scenarios/intro/kloppenheim_06_puresky_1k.hdr" id="1_qbpgf"]
 

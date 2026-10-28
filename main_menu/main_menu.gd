@@ -1,28 +1,15 @@
 extends BaseView
-
-signal change_play_game
+## Menu principal de Basket Multi.
 
 @onready var play_button: Button = $CanvasLayer/MarginContainer/Vbox/VBoxContainer/PlayButton
+@onready var quit_button: Button = $CanvasLayer/MarginContainer/Vbox/VBoxContainer/QuitButton
 
 func _ready() -> void:
-	print("mainmenu ready")
-	play_button.pressed.connect(enter_intro)
+	play_button.pressed.connect(_on_play)
+	quit_button.pressed.connect(_on_quit)
 
-func enter_intro() -> void:
-	base_change_screen_signal.emit(screens.intro)
+func _on_play() -> void:
+	go_to(screens.play)
 
-func quit_main_menu() -> void:
+func _on_quit() -> void:
 	get_tree().quit()
-
-func prepare_to_show() -> void:
-	did_prepare_to_show.emit()
-	
-func go_campaing_menu() -> void:
-	print("campaing_menu")
-	pass
-
-func go_settings_menu() -> void:
-	print("settings_menu")
-
-func go_main_menu() -> void:
-	pass
