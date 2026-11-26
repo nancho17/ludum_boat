@@ -4,19 +4,21 @@ Basketball arcade para itch.io — solo vs bot, partidas de 2 minutos.
 
 - **Motor:** Godot 4.7 (Forward+ / Jolt Physics)
 - **Jam objetivo:** AGDG Demo Day 71 (6–9 nov 2026)
-- **Estado:** MVP en desarrollo (ver `BASKET_PLAN.md`)
+- **Estado:** MVP en desarrollo (ver `BASKET_PLAN.md`, histórico; el plan vivo vive en el vault de Obsidian)
 
 ## Estructura
 
+Referencia rápida por carpetas — el árbol real manda.
+
 ```
-main.gd                  # flujo de pantallas: menu -> play -> summary
-base_view.gd             # clase base de las pantallas
+main.gd / base_view.gd   # flujo de pantallas: menu -> play -> summary
 main_menu/               # menu principal
 play_scenarios/court_01/ # cancha (escena de juego)
 summary/                 # pantalla final del partido
-general/                 # codigo compartido (player wrapper, rope/ball, env, stats)
-test_scenarios/          # pruebas tecnicas (rope, harpoon)
-addons/                  # FPC (first person controller) — no editar
+general/                 # codigo compartido: wrapper del jugador, bot, fisicas (pelota), env, score
+characters/              # rigs y escenas base de personajes
+tests/                   # tests headless (flow, bot)
+addons/                  # fpc, effekseer, dialogue_manager — no editar
 ```
 
 ## Reglas del proyecto
@@ -32,15 +34,16 @@ addons/                  # FPC (first person controller) — no editar
 # importar assets
 godot --headless --path . --import
 
-# smoke del flujo (menu -> play)
+# smoke del flujo (menu -> play -> summary)
 godot --headless --path . res://main.tscn --quit-after 120
+
+# tests headless
+godot --headless --path . -s res://tests/flow_test.gd   # -> FLOW TESTS PASSED
+godot --headless --path . -s res://tests/bot_test.gd    # -> BOT TESTS PASSED
 ```
 
-## Addons Used
+## Addons
 
-#### [Effekseer for Godot](https://github.com/effekseer/EffekseerForGodot4)
-
-This is the Effekseer's runtime plugin for Godot Engine.
-You will be able to show the effects that was created with Effekseer.
-
-[Effekseer](https://effekseer.github.io/en/index.html)
+- **[FPC](https://github.com/colormatic)** (Colormatic) — first person controller. No editar; se ajusta solo por exports.
+- **[Effekseer for Godot](https://github.com/effekseer/EffekseerForGodot4)** — runtime de efectos ([Effekseer](https://effekseer.github.io/en/index.html)).
+- **[Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager)** — diálogos.

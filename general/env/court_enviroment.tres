@@ -1,6 +1,6 @@
 [gd_resource type="Environment" format=3 uid="uid://i18reu5ancuj"]
 
-[ext_resource type="Texture2D" uid="uid://ds88uk8tjoyv0" path="res://play_scenarios/intro/kloppenheim_06_puresky_1k.hdr" id="1_qbpgf"]
+[ext_resource type="Texture2D" uid="uid://ds88uk8tjoyv0" path="res://general/env/kloppenheim_06_puresky_1k.hdr" id="1_qbpgf"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_kpapv"]
 panorama = ExtResource("1_qbpgf")
@@ -14,7 +14,7 @@ sky = SubResource("Sky_v5huk")
 sky_rotation = Vector3(0, 1.8867, 0)
 ambient_light_source = 3
 ambient_light_color = Color(0.74902, 0.74902, 0.74902, 1)
-ambient_light_sky_contribution = 0.31
+ambient_light_sky_contribution = 0.5
 ambient_light_energy = 0.92
 reflected_light_source = 2
 tonemap_mode = 2

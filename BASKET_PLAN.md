@@ -1,9 +1,14 @@
 # Basket Multi — Ship Plan (AGDG MVP → Steam demo → MP only if traction)
 
+> **Histórico.** El plan vivo está en el vault:
+> `Documents/Obsidian Vault/GameDev-Plan/02a Plan Basket AGDG MVP.md`.
+> Este archivo se mantiene como contexto de arquitectura y roadmap. Las tareas,
+> las fechas y el estado mandan en el vault, no acá.
+
 Target: **6–9 nov AGDG Jam** (https://itch.io/jam/agdg-demo-day-71).
-Submissions open 6 nov 12:00 → 9 nov 12:00. Feature-complete 5 nov.
+Submissions open 6 nov 12:00 → 9 nov 12:00. Feature-complete vie 6, submit sáb 7 (buffer lun 9).
 Solo-only MVP. No netcode in MVP. No 1vs1 prototype in MVP.
-Project: `intentos/education_and_olders/ludum_boat` (Godot 4.7, Jolt Physics).
+Project: `intentos/ludum_b` (Godot 4.7, Jolt Physics).
 Food track (priority #1): see Obsidian `GameDev-Plan/05 Income Track.md`.
 
 ## Context from Obsidian vault (read these first)
@@ -48,7 +53,8 @@ Bot: 3-state machine only (chase → grab → shoot with miss chance). No GOAP i
    - Smoke: `godot --headless --path . --import` and menu→play→summary loop
 
 2. **Assets + ambiente (week 2, 13–24 oct):**
-   - Lock low-poly cartoon style + 1 signature element (e.g., neon rim hoop)
+   - Lock **Portal 2 / vectorheart** style (`STYLEGUIDE.md`) + 1 signature element
+     (orange emissive rim)
    - Pack CC0 (Quaternius / Kenney / Poly Pizza w/ license verified)
    - Court + hoop + ball + bleachers + background, bake lighting
    - Sound: swoosh + bounce + loop music (CC0)

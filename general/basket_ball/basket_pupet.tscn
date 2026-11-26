@@ -1,0 +1,371 @@
+[gd_scene format=3 uid="uid://mfjr7cirxehk"]
+
+[ext_resource type="Script" uid="uid://cuhv5bogqm7r" path="res://general/physics/phisic_link_body.gd" id="1_eplo1"]
+[ext_resource type="Shader" uid="uid://hplknvfbihej" path="res://play_scenarios/grid_protos.gdshader" id="2_uvf8c"]
+[ext_resource type="Texture2D" uid="uid://yjqf180bpwbt" path="res://trailprarticles/Line3.png" id="3_nfvuc"]
+[ext_resource type="Shader" uid="uid://c1fmxn6dhbiko" path="res://addons/GPUTrail/shaders/trail.gdshader" id="4_f4lxk"]
+[ext_resource type="Shader" uid="uid://shewa7b82vrs" path="res://addons/GPUTrail/shaders/trail_draw_pass.gdshader" id="5_cy1ih"]
+[ext_resource type="Texture2D" uid="uid://ct31fhxvcragr" path="res://addons/GPUTrail/defaults/curve.tres" id="6_aksfi"]
+[ext_resource type="Script" uid="uid://bvv6daptke4sp" path="res://addons/GPUTrail/GPUTrail3D.gd" id="8_c2qti"]
+[ext_resource type="Texture2D" uid="uid://c0unl8gecdlj8" path="res://trailprarticles/T_VFX_N41.PNG" id="9_ye36m"]
+[ext_resource type="Texture2D" uid="uid://crk6pkb7e5rwc" path="res://addons/GPUTrail/defaults/texture.tres" id="10_fqbrn"]
+[ext_resource type="Script" path="res://general/basket_ball/ball_trail.gd" id="11_trail"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_m1gj3"]
+friction = 0.81
+rough = true
+bounce = 0.78
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35tw5"]
+cull_mode = 2
+no_depth_test = true
+albedo_color = Color(1, 0.216, 0.02, 1)
+metallic = 0.09
+roughness = 0.69
+emission_enabled = true
+emission = Color(0.49, 0.47334, 0.2401, 1)
+emission_energy_multiplier = 16.0
+emission_operator = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_jar1g"]
+material = SubResource("StandardMaterial3D_35tw5")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aaahy"]
+cull_mode = 2
+no_depth_test = true
+albedo_color = Color(1, 0.216, 0.02, 1)
+metallic = 0.09
+roughness = 0.69
+emission_enabled = true
+emission = Color(0.49, 0.47334, 0.2401, 1)
+emission_energy_multiplier = 16.0
+emission_operator = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_m1gj3"]
+radius = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p2b5u"]
+render_priority = 0
+shader = ExtResource("2_uvf8c")
+shader_parameter/subdivisions = 32.0
+shader_parameter/grid_width = 0.12
+shader_parameter/background_color = Color(0.17937, 0.178939, 0.0812879, 1)
+shader_parameter/background_color_two = Color(0.301255, 0.207168, 0.0357962, 1)
+shader_parameter/grid_color = Color(0.633021, 0.674202, 0.912054, 1)
+shader_parameter/dashed_scale_x = 0.35
+shader_parameter/dashed_scale_y = 0.37
+shader_parameter/dashed_count_x = 2.0
+shader_parameter/dashed_count_y = 2.0
+shader_parameter/point_width = 0.021
+shader_parameter/point_color = Color(0, 0, 0, 1)
+shader_parameter/point_scale_x = 0.05
+shader_parameter/point_scale_y = 0.05
+shader_parameter/inside_width = 0.01
+shader_parameter/inside_subdivisions = 6.0
+shader_parameter/inside_color = Color(0.4, 0.4, 0.4, 1)
+shader_parameter/in_dashed_scale_x = 0.3
+shader_parameter/in_dashed_scale_y = 0.3
+shader_parameter/in_dashed_count_x = 6.0
+shader_parameter/in_dashed_count_y = 6.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_m1gj3"]
+material = SubResource("ShaderMaterial_p2b5u")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hx1vk"]
+emission_shape = 2
+emission_sphere_radius = 0.35
+angle_min = 2.0
+angle_max = 2.0
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 10.815, 0)
+
+[sub_resource type="Gradient" id="Gradient_nfvuc"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.5991903, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uc31f"]
+gradient = SubResource("Gradient_nfvuc")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.47435898, 0.55128205)
+fill_to = Vector2(0.4871795, 0.9358974)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3j1jj"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(4, 1.24, 0.6, 1)
+albedo_texture = SubResource("GradientTexture2D_uc31f")
+disable_receive_shadows = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_oj7p1"]
+material = SubResource("StandardMaterial3D_3j1jj")
+size = Vector2(0.1, 0.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_prmn2"]
+shader = ExtResource("4_f4lxk")
+
+[sub_resource type="Gradient" id="Gradient_jhh3o"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.42883894, 0.7509363, 1)
+colors = PackedColorArray(0.1390607, 1.7429254, 3.7846982, 1, 1.1137639, 0.34291497, 0.34291497, 1, 3.8594213, 4.045335, 4.124495, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_glqbe"]
+gradient = SubResource("Gradient_jhh3o")
+use_hdr = true
+
+[sub_resource type="Gradient" id="Gradient_tda5o"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cgq3t"]
+gradient = SubResource("Gradient_tda5o")
+fill_from = Vector2(0.5, 0.75)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6p2r"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_cy1ih")
+shader_parameter/tex = SubResource("GradientTexture2D_cgq3t")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_glqbe")
+shader_parameter/curve = ExtResource("6_aksfi")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 47
+
+[sub_resource type="QuadMesh" id="QuadMesh_xh4qu"]
+material = SubResource("ShaderMaterial_o6p2r")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_en4it"]
+shader = ExtResource("4_f4lxk")
+
+[sub_resource type="Gradient" id="Gradient_x8y0d"]
+offsets = PackedFloat32Array(0.152256, 1)
+colors = PackedColorArray(2, 2, 2, 1, 1, 1, 1, 0.576471)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2tdmn"]
+gradient = SubResource("Gradient_x8y0d")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_vc8hb"]
+_data = [Vector2(0, 0.991481), 0.0, 1.4, 0, 0, Vector2(0.633929, 0.595347), 0.0, 0.0, 0, 0, Vector2(0.891071, 0.591088), -2.17329, -2.17329, 0, 0, Vector2(1, 0.676278), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_3augs"]
+curve = SubResource("Curve_vc8hb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qpjo4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_cy1ih")
+shader_parameter/tex = ExtResource("9_ye36m")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_2tdmn")
+shader_parameter/curve = SubResource("CurveTexture_3augs")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 6
+
+[sub_resource type="QuadMesh" id="QuadMesh_wybpu"]
+material = SubResource("ShaderMaterial_qpjo4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppiot"]
+shader = ExtResource("4_f4lxk")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dllrh"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_cy1ih")
+shader_parameter/tex = ExtResource("9_ye36m")
+shader_parameter/color_ramp = ExtResource("10_fqbrn")
+shader_parameter/curve = ExtResource("6_aksfi")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 55
+
+[sub_resource type="QuadMesh" id="QuadMesh_md672"]
+lightmap_size_hint = Vector2i(7, 7)
+material = SubResource("ShaderMaterial_dllrh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ca4cu"]
+shader = ExtResource("4_f4lxk")
+
+[sub_resource type="Gradient" id="Gradient_fdy0o"]
+colors = PackedColorArray(82.1608, 1, 1, 0.0784314, 1, 1, 1, 0.0784314)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_op72l"]
+gradient = SubResource("Gradient_fdy0o")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t28yf"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_cy1ih")
+shader_parameter/tex = ExtResource("3_nfvuc")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_op72l")
+shader_parameter/curve = ExtResource("6_aksfi")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 44
+
+[sub_resource type="QuadMesh" id="QuadMesh_r73gr"]
+material = SubResource("ShaderMaterial_t28yf")
+
+[sub_resource type="Animation" id="Animation_nfvuc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f4lxk"]
+resource_name = "sasdas"
+length = 2.9666667
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.45, 2.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 0.110316455, 0), Vector3(0, -0.4392863, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cy1ih"]
+_data = {
+&"RESET": SubResource("Animation_nfvuc"),
+&"sasdas": SubResource("Animation_f4lxk")
+}
+
+[node name="BasketPupet" type="RigidBody3D" unique_id=1676159570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_m1gj3")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_eplo1")
+arrival_distance = 0.2
+follow_force = 500.0
+max_follow_force = 80.0
+metadata/_edit_group_ = true
+
+[node name="BallSt2" type="Marker3D" parent="." unique_id=36708322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016239405, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BallSt2" unique_id=1654690607]
+mesh = SubResource("BoxMesh_jar1g")
+surface_material_override/0 = SubResource("StandardMaterial3D_aaahy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=897984544]
+shape = SubResource("SphereShape3D_m1gj3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1888456979]
+mesh = SubResource("SphereMesh_m1gj3")
+
+[node name="FireOnFireParticle" type="GPUParticles3D" parent="MeshInstance3D" unique_id=472866888]
+amount = 256
+amount_ratio = 0.6246
+lifetime = 0.12
+explosiveness = 0.3
+fixed_fps = 24
+process_material = SubResource("ParticleProcessMaterial_hx1vk")
+draw_pass_1 = SubResource("QuadMesh_oj7p1")
+
+[node name="BallPlayerTrail" type="GPUParticles3D" parent="." unique_id=1014333130]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0, 0)
+amount = 100
+lifetime = 100.0
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-4.03711, -17.1062, -4, 8, 34.9077, 8)
+process_material = SubResource("ShaderMaterial_prmn2")
+draw_pass_1 = SubResource("QuadMesh_xh4qu")
+script = ExtResource("8_c2qti")
+texture = SubResource("GradientTexture2D_cgq3t")
+color_ramp = SubResource("GradientTexture1D_glqbe")
+curve = ExtResource("6_aksfi")
+vertical_texture = true
+use_red_as_alpha = true
+billboard = true
+_defaults_have_been_set = true
+
+[node name="BallCommonTrail" type="GPUParticles3D" parent="." unique_id=650936498]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+visible = false
+amount = 100
+lifetime = 100.0
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-4.03711, -6.48762, -4, 8, 13.6705, 8)
+process_material = SubResource("ShaderMaterial_en4it")
+draw_pass_1 = SubResource("QuadMesh_wybpu")
+script = ExtResource("8_c2qti")
+texture = ExtResource("9_ye36m")
+color_ramp = SubResource("GradientTexture1D_2tdmn")
+curve = SubResource("CurveTexture_3augs")
+use_red_as_alpha = true
+billboard = true
+dewiggle = false
+clip_overlaps = false
+_defaults_have_been_set = true
+
+[node name="BallFire" type="GPUParticles3D" parent="." unique_id=240066786]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+amount = 30
+lifetime = 30.0
+explosiveness = 1.0
+fixed_fps = 0
+process_material = SubResource("ShaderMaterial_ppiot")
+draw_pass_1 = SubResource("QuadMesh_md672")
+script = ExtResource("8_c2qti")
+length = 30
+texture = ExtResource("9_ye36m")
+color_ramp = ExtResource("10_fqbrn")
+curve = ExtResource("6_aksfi")
+vertical_texture = true
+use_red_as_alpha = true
+billboard = true
+dewiggle = false
+snap_to_transform = true
+_defaults_have_been_set = true
+
+[node name="BallSmoke" type="GPUParticles3D" parent="." unique_id=791769615]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+amount = 30
+lifetime = 30.0
+explosiveness = 1.0
+fixed_fps = 0
+process_material = SubResource("ShaderMaterial_ca4cu")
+draw_pass_1 = SubResource("QuadMesh_r73gr")
+script = ExtResource("8_c2qti")
+length = 30
+texture = ExtResource("3_nfvuc")
+color_ramp = SubResource("GradientTexture1D_op72l")
+curve = ExtResource("6_aksfi")
+billboard = true
+_defaults_have_been_set = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2143073811]
+libraries/ = SubResource("AnimationLibrary_cy1ih")
+
+[node name="BallTrailController" type="Node3D" parent="." node_paths=PackedStringArray("trail")]
+script = ExtResource("11_trail")
+trail = NodePath("../BallPlayerTrail")
+
+[connection signal="launched" from="." to="BallTrailController" method="_on_launched"]
+[connection signal="grabbed" from="." to="BallTrailController" method="_on_grabbed"]

@@ -26,9 +26,22 @@ var superficial_body :RigidBody3D
 var left_hand_grabbed : bool = false
 var left_mesh_material :StandardMaterial3D
 
+## Personaje único compartido con el bot y el multiplayer futuro.
+## Acá el controlador es el input de la PC; habla solo con esta API.
+var char_controlable : CharControlable
+
 func _ready() -> void:
 	print("jump vel: ",character.jump_velocity," char w",char_weight)
 	left_mesh_material = left_mesh.get_active_material(0)
+	char_controlable = CharControlable.new()
+	char_controlable.name = "CharControlable"
+	char_controlable.body = character
+	char_controlable.ball = basket_pupet
+	char_controlable.holder = left_holder
+	char_controlable.aim_ref = head_2
+	char_controlable.actor = self
+	char_controlable.side = &"player"
+	add_child(char_controlable)
 	#.body_entered.connect(_on_body_entered)
 	#area_3d.body_exited.connect(_on_body_exited)
 
@@ -68,14 +81,13 @@ func _input(event: InputEvent) -> void:
 		_super_automated_launch()
 
 func _super_automated_launch():
-	if basket_pupet.is_linked:
+	if char_controlable.has_ball():
 		print("super_automated_launch")
 		left_mesh_material.albedo_color = Color.YELLOW_GREEN
-		basket_pupet.bullet_speed = 5.0
-		basket_pupet.apply_launch_to(left_holder.global_position ,target_score.global_position)
+		char_controlable.shoot_to(target_score.global_position, 5.0)
 
 func _launch_to_aim():
-	if basket_pupet and basket_pupet.is_linked:
+	if char_controlable and char_controlable.has_ball():
 		launch_gameplay_force = min(launch_gameplay_force,MAX_TIME_FORCE)
 		print("_launch_to_aim")
 		left_mesh_material.albedo_color = Color.YELLOW_GREEN
@@ -83,23 +95,22 @@ func _launch_to_aim():
 		var position_to : Vector3 = head_2.global_transform * calc_vec
 
 		aefvt.global_position = position_to
-		basket_pupet.bullet_speed = 8.0
-		basket_pupet.apply_launch_to(left_holder.global_position ,position_to)
+		char_controlable.shoot_to(position_to, 8.0)
 
 func _grab_ball():
-	if not basket_pupet:
+	if not char_controlable:
 		return
 		
-	if basket_pupet.is_linked:
+	if not char_controlable.ball_is_free():
 		print("grab")
-		basket_pupet.released()
+		char_controlable.release_ball()
 		left_mesh_material.albedo_color = Color.YELLOW_GREEN
 	else:
 		print("release")
-		basket_pupet.dominated()
+		char_controlable.grab_ball()
 		left_mesh_material.albedo_color = Color.BLUE
 
-	left_hand_grabbed = basket_pupet.is_linked
+	left_hand_grabbed = char_controlable.has_ball()
 		
 func get_cam() -> Camera3D:
 	return char_cam

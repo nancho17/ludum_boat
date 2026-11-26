@@ -20,13 +20,21 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=200
 config/icon="res://icon.svg"
 
+[autoload]
+
+DialogueManager="*uid://c3rodes2l3gxb"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/effekseer/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
+"res://characters/": "green",
 "res://general/": "orange",
 "res://main_menu/": "red",
-"res://play_scenarios/": "yellow",
-"res://test_scenarios/": "green"
+"res://play_scenarios/": "yellow"
 }
 
 [gui]

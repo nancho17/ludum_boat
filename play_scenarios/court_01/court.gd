@@ -7,12 +7,14 @@ extends BaseView
 const MATCH_SECONDS := 120.0
 
 @export var camera_3d_2: Camera3D
+@export var ball: RigidBody3D
+@export var ball_spawn: Marker3D
 @onready var camera_3d_3: Camera3D = $Camera3D3
 @onready var camera_3d_4: Camera3D = $Camera3D4
 @onready var camera_3d_5: Camera3D = $Camera3D5
 
 @export var score_area: Area3D
-@onready var game_char: Node3D = $game_char
+@export var game_char: Node3D
 
 @onready var label_points_a: Label = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/LabelPointsA
 @onready var label_points_b: Label = $CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/HBoxContainer/LabelPointsB
@@ -44,6 +46,7 @@ func _ready() -> void:
 
 	if score_area:
 		score_area.point_from_player.connect(on_point_scored)
+		score_area.point_from_bot.connect(on_bot_scored)
 	game_char.pressed_force.connect(player_interaction)
 
 	set_gui()
@@ -61,6 +64,19 @@ func on_point_scored(points: int) -> void:
 	print("someone score ", points)
 	player_score += points
 	set_gui()
+
+func on_bot_scored(points: int) -> void:
+	bot_score += points
+	set_gui()
+
+## Sin llamadores hoy: al anotar la pelota queda en juego (docs/RULES.md). Para out-of-bounds.
+func _reset_ball() -> void:
+	if ball == null or ball_spawn == null:
+		return
+	ball.is_linked = false
+	ball.linear_velocity = Vector3.ZERO
+	ball.angular_velocity = Vector3.ZERO
+	ball.global_position = ball_spawn.global_position
 
 func player_interaction(data: float) -> void:
 	player_a_launched_force = data
