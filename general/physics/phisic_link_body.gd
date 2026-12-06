@@ -34,10 +34,15 @@ signal grabbed
 
 var is_linked : bool = false
 var last_touched_by : Node = null
-var impulse_go : Array[Vector3]
+## Comando de tiro oblicuo pendiente: posiciones objetivo (la parábola los
+## resuelve al ejecutarse).
+var oblique_impulse_go : Array[Vector3]
+## Comando de tiro directo pendiente: velocidad final (ya incluye dirección,
+## magnitud y error).
+var direct_impulse_go : Array[Vector3]
 var proyectiles_init_pos : Vector3 = Vector3.ZERO
 
-var bullet_speed = 5.0
+var oblique_bullet_speed = 5.0
 var proyectiles_init_v : Vector3 = 15.0 * Vector3.UP
 
 enum FollowMethod {
@@ -68,19 +73,32 @@ func released() -> void:
 	print("released ",is_linked)
 	is_linked = false
 
-func apply_launch_to(this_pos : Vector3,obj_pos : Vector3):
+## Encola un tiro oblicuo: la pelota va a salir en parábola hasta obj_pos.
+func apply_oblique_launch_to(this_pos : Vector3,obj_pos : Vector3):
 	proyectiles_init_pos = this_pos
-	impulse_go.append(obj_pos)
+	oblique_impulse_go.append(obj_pos)
+	launched.emit(last_touched_by)
+
+## Encola un tiro directo: la pelota sale recta con esa velocidad. No hay
+## parábola ni compensación de gravedad; la velocidad es la del comando.
+func apply_direct_launch(direction : Vector3,speed : float):
+	direct_impulse_go.append(direction.normalized() * speed)
 	launched.emit(last_touched_by)
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	if not impulse_go.is_empty():
+	if not oblique_impulse_go.is_empty():
 		is_linked = false
 		#print(state.get_constant_force(),state.get_total_gravity(),state.get_linear_velocity  ())
-		physic_execute(state,impulse_go.pop_back())
-		impulse_go.clear()
+		oblique_execute_physics(state,oblique_impulse_go.pop_back())
+		oblique_impulse_go.clear()
 		return
 		#gpu_particles_3d_2.set_emitting(true)
+
+	if not direct_impulse_go.is_empty():
+		is_linked = false
+		direct_execute_physics(state,direct_impulse_go.pop_back())
+		direct_impulse_go.clear()
+		return
 
 	if not to_follow:
 		return
@@ -174,7 +192,9 @@ func _apply_look_at_angular_velocity(state: PhysicsDirectBodyState3D) -> void:
 	#set_global_position(proyectiles_init_pos)
 	#bullet_collider.set_disabled.call_deferred(false)
 
-func physic_execute(state:PhysicsDirectBodyState3D, obj_position : Vector3):
+## Tiro oblicuo: resuelve la parábola para llegar a obj_position con la
+## velocidad del tiro. La flecha sale de la distancia y de la velocidad.
+func oblique_execute_physics(state:PhysicsDirectBodyState3D, obj_position : Vector3):
 	set_linear_damp_mode(RigidBody3D.DAMP_MODE_REPLACE)
 	colide_activation = true
 	#global_transform = global_transform.looking_at(Vector3(obj_position.x, get_global_position().y, obj_position.z))
@@ -189,10 +209,25 @@ func physic_execute(state:PhysicsDirectBodyState3D, obj_position : Vector3):
 	#dir_vec +=offset
 	
 	var gravity_v := Vector3(0.0,-9.8,0.0)
-	var f_time = dir_vec.length() / bullet_speed
+	var f_time = dir_vec.length() / oblique_bullet_speed
 	var vel_f : Vector3  =  (dir_vec/ f_time) - (gravity_v * f_time * 0.5) # -(gravity_v * state.get_step())
 	var moment = get_mass() * vel_f 
 	var initial_vel = proyectiles_init_v-state.get_linear_velocity()
 
 	state.set_linear_velocity(vel_f)
+	state.integrate_forces()
+
+## Tiro directo: aplica la velocidad del comando tal cual. No hay parábola ni
+## compensación de gravedad: la pelota sale recta y después la gravedad la va
+## haciendo caer.
+func direct_execute_physics(state:PhysicsDirectBodyState3D, velocity : Vector3):
+	set_linear_damp_mode(RigidBody3D.DAMP_MODE_REPLACE)
+	colide_activation = true
+	# looking_at() falla si la dirección es vertical: en ese caso no orientamos.
+	if absf(velocity.normalized().dot(Vector3.UP)) < 0.999:
+		global_transform = global_transform.looking_at(get_global_position() + velocity)
+	transform = transform.rotated_local(Vector3(1,0, 0), -PI/2)
+	set_visible(true)
+
+	state.set_linear_velocity(velocity)
 	state.integrate_forces()

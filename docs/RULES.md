@@ -55,6 +55,26 @@
 
 ## Posesión y robo
 
+### Botones del jugador
+
+| Botón | Acción |
+|---|---|
+| Click izquierdo (mantener/soltar) | **Tiro oblicuo**: la fuerza carga mientras se mantiene y al soltar la pelota sale en arco. Es el tiro para lanzar lejos. |
+| Click derecho | **Tiro directo**: si tenés la pelota, sale instantáneo y plano hacia donde apuntás. Si la pelota está libre, la agarrás. |
+| G | **Agarre / suelta**: agarra la pelota si está libre; si la tenés, la suelta sin tirar (suelta pasiva, poco usada en partido real). |
+| E | **Robo**: barrido de la mano hacia donde apuntás. |
+
+- El tiro directo no tiene carga: es un tiro corto y rápido, combinable con el
+  salto. Sale **recto** hacia el punto al que mira la cámara (rayo de puntería),
+  con **magnitud fija** (no escala con la distancia) y un **cono de error
+  gaussiano**. No hay parábola ni compensación de gravedad: la pelota sale
+  recta y después la gravedad la va haciendo caer.
+- El cono de error es una propiedad del tirador: el humano tiene poco, un bot
+  puede tener más (es la "mano" de cada uno).
+- El tiro oblicuo es el Complemento: lento de preparar, pero lanza lejos.
+- La suelta pasiva (G) existe para el caso raro de soltar sin tirar; en un
+  partido real casi siempre se suelta tirando.
+
 ### Robo de pelota (implementado)
 - El **botón de robo** activa un barrido físico del brazo en la dirección de la
   mira: el jugador debe hacer coincidir el barrido con la pelota ("apuntar" el robo).

@@ -20,5 +20,8 @@ addons
 assets_dashboard
 *.tmp
 
+# Nota local de trabajo (no versionada)
+NEXT_TASKS.md
+
 # Location binary
 *.mo

@@ -19,6 +19,7 @@ const CASES: Array = [
 	preload("res://tests/cases/actor_contract.gd"),
 	preload("res://tests/cases/steal.gd"),
 	preload("res://tests/cases/trail.gd"),
+	preload("res://tests/cases/shots.gd"),
 ]
 
 ## Tope duro de frames por caso, aunque el caso pida más.

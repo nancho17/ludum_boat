@@ -94,9 +94,36 @@ func shoot_to(target: Vector3, speed: float) -> void:
 	if not has_ball():
 		return
 	ball.last_touched_by = actor if actor != null else self
-	ball.bullet_speed = speed
-	ball.apply_launch_to(holder.global_position, target)
+	ball.oblique_bullet_speed = speed
+	ball.apply_oblique_launch_to(holder.global_position, target)
 	shot.emit(target, speed)
+
+## Tiro directo: la pelota sale RECTA hacia target con la velocidad dada, sin
+## parábola ni compensación de gravedad. El error es un cono gaussiano
+## (desviación estándar en grados) alrededor de la línea de tiro.
+## No hace nada si este personaje no tiene la pelota.
+func shoot_direct(target: Vector3, speed: float, spread_degrees: float = 0.0) -> void:
+	if not has_ball() or holder == null:
+		return
+	ball.last_touched_by = actor if actor != null else self
+	var direction := (target - holder.global_position).normalized()
+	direction = _apply_spread(direction, spread_degrees)
+	ball.apply_direct_launch(direction, speed)
+	shot.emit(target, speed)
+
+## Cono de error gaussiano: dos desvíos normales (pitch y yaw) alrededor de la
+## dirección de tiro. Con spread_degrees = 0 no hay error.
+func _apply_spread(direction: Vector3, spread_degrees: float) -> Vector3:
+	if spread_degrees <= 0.0:
+		return direction
+	var side := direction.cross(Vector3.UP)
+	if side.length() < 0.001:
+		side = direction.cross(Vector3.RIGHT)
+	side = side.normalized()
+	var up := side.cross(direction).normalized()
+	var pitch := deg_to_rad(randfn(0.0, spread_degrees))
+	var yaw := deg_to_rad(randfn(0.0, spread_degrees))
+	return direction.rotated(side, pitch).rotated(up, yaw).normalized()
 
 # --- robo de pelota ----------------------------------------------------
 

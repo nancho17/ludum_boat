@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://mfjr7cirxehk" path="res://general/basket_ball/basket_pupet.tscn" id="4_mubyh"]
 [ext_resource type="Script" uid="uid://bq8qyxu3o7c8r" path="res://play_scenarios/court_01/score_area.gd" id="7_35tw5"]
 [ext_resource type="PackedScene" uid="uid://drdq25mb37rcp" path="res://general/bot/bot.tscn" id="8_bot"]
+[ext_resource type="Shader" uid="uid://ck7yf1aqojvyl" path="res://general/env/portal_surface.gdshader" id="9_psrf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2o06e"]
 
@@ -173,6 +174,42 @@ shader_parameter/in_dashed_scale_y = 0.3
 shader_parameter/in_dashed_count_x = 6.0
 shader_parameter/in_dashed_count_y = 6.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_panel_psrf"]
+render_priority = 0
+shader = ExtResource("9_psrf")
+shader_parameter/panel_color = Color(0.9137, 0.902, 0.8745, 1)
+shader_parameter/panel_color_two = Color(0.7882, 0.7765, 0.7451, 1)
+shader_parameter/detail_scale = 4.0
+shader_parameter/detail_strength = 0.06
+shader_parameter/roughness_min = 0.6
+shader_parameter/roughness_max = 0.7
+shader_parameter/metallic_value = 0.0
+shader_parameter/fresnel_low = 0.0
+shader_parameter/fresnel_mid = 0.35
+shader_parameter/fresnel_high = 0.75
+shader_parameter/fresnel_power = 2.0
+shader_parameter/edge_roughness_tighten = 0.35
+shader_parameter/rim_strength = 0.15
+shader_parameter/rim_tint = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring_psrf"]
+render_priority = 0
+shader = ExtResource("9_psrf")
+shader_parameter/panel_color = Color(0.5451, 0.5529, 0.5608, 1)
+shader_parameter/panel_color_two = Color(0.478, 0.486, 0.498, 1)
+shader_parameter/detail_scale = 4.0
+shader_parameter/detail_strength = 0.04
+shader_parameter/roughness_min = 0.5
+shader_parameter/roughness_max = 0.6
+shader_parameter/metallic_value = 0.6
+shader_parameter/fresnel_low = 0.05
+shader_parameter/fresnel_mid = 0.35
+shader_parameter/fresnel_high = 0.8
+shader_parameter/fresnel_power = 2.0
+shader_parameter/edge_roughness_tighten = 0.3
+shader_parameter/rim_strength = 0.2
+shader_parameter/rim_tint = 0.35
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_u06aa"]
 
 [node name="Basket_field" type="Node3D" unique_id=1227474444 node_paths=PackedStringArray("ball", "ball_spawn", "score_area", "game_char")]
@@ -295,6 +332,7 @@ transform = Transform3D(0.99999887, 0, 0, 0, 1, 0, 0, 0, 0.99999887, 0, 0, 0)
 [node name="Ring" type="MeshInstance3D" parent="CourtEssential/RingPost" unique_id=627034732]
 transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
 mesh = SubResource("TorusMesh_2x2u2")
+surface_material_override/0 = SubResource("ShaderMaterial_ring_psrf")
 skeleton = NodePath("../../MasterPost")
 
 [node name="CollisionShape3D8" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=22753082]
@@ -350,6 +388,7 @@ debug_color = Color(0.6311643, 0.52579856, 0.17779669, 0.41960785)
 [node name="Panel" type="MeshInstance3D" parent="CourtEssential/MasterPost" unique_id=1613927476]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.54271793, 1.9194019, 0)
 mesh = SubResource("BoxMesh_2x2u2")
+surface_material_override/0 = SubResource("ShaderMaterial_panel_psrf")
 
 [node name="BasketPupet" parent="CourtEssential" unique_id=1676159570 instance=ExtResource("4_mubyh")]
 
@@ -443,6 +482,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.817685, 0)
 basket_pupet = NodePath("../../CourtEssential/BasketPupet")
 
 [node name="Bot" parent="Agents" unique_id=731084026 node_paths=PackedStringArray("ball", "target_score") instance=ExtResource("8_bot")]
+process_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -4)
 ball = NodePath("../../CourtEssential/BasketPupet")
 target_score = NodePath("../../CourtEssential/RingPost/RingTarget")

@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Shader" uid="uid://ck7yf1aqojvyl" path="res://general/env/portal_surface.gdshader" id="1_psrf"]
+[ext_resource type="Environment" uid="uid://i18reu5ancuj" path="res://general/env/court_enviroment.tres" id="2_env"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_before"]
+albedo_color = Color(0.9137, 0.902, 0.8745, 1)
+roughness = 0.65
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_after"]
+render_priority = 0
+shader = ExtResource("1_psrf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_metal"]
+render_priority = 0
+shader = ExtResource("1_psrf")
+shader_parameter/panel_color = Color(0.5451, 0.5529, 0.5608, 1)
+shader_parameter/panel_color_two = Color(0.478, 0.486, 0.498, 1)
+shader_parameter/roughness_min = 0.5
+shader_parameter/roughness_max = 0.6
+shader_parameter/metallic_value = 0.6
+shader_parameter/rim_tint = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sphere"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(8, 0.2, 6)
+
+[node name="LookdevSurface" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.785398, -2.35619, 0)
+energy = 1.2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 0.85, 2.7)
+rotation = Vector3(-0.12, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.6, 0)
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("ShaderMaterial_after")
+
+[node name="BeforeBox" type="MeshInstance3D" parent="."]
+position = Vector3(-1.8, 0, 0)
+mesh = SubResource("BoxMesh_box")
+surface_material_override/0 = SubResource("StandardMaterial3D_before")
+
+[node name="AfterBox" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6, 0, 0)
+mesh = SubResource("BoxMesh_box")
+surface_material_override/0 = SubResource("ShaderMaterial_after")
+
+[node name="AfterSphere" type="MeshInstance3D" parent="."]
+position = Vector3(0.6, 0, 0)
+mesh = SubResource("SphereMesh_sphere")
+surface_material_override/0 = SubResource("ShaderMaterial_after")
+
+[node name="MetalSphere" type="MeshInstance3D" parent="."]
+position = Vector3(1.8, 0, 0)
+mesh = SubResource("SphereMesh_sphere")
+surface_material_override/0 = SubResource("ShaderMaterial_metal")

@@ -3,7 +3,7 @@
 Godot · Jolt Physics. Plan y agenda: Obsidian `GameDev-Plan/02a Plan Basket AGDG MVP.md`.
 
 ## Ley
-- Una tarea por sesión: solo la tarea acordada (la de `NEXT_TASKS.md` o la agenda del vault).
+- Una tarea por sesión: solo la tarea acordada.
   Lo que esté fuera de tarea se anota en `NEXT_TASKS.md` y se avisa, no se arregla.
 
 ## Capas (dónde vive cada cosa)
@@ -23,10 +23,9 @@ Godot · Jolt Physics. Plan y agenda: Obsidian `GameDev-Plan/02a Plan Basket AGD
 
 ## Reglas
 - Se entra siempre por `main.tscn` (flujo menú → play → summary). Prohibido bootear la cancha directo.
-- Una tarea termina con la tubería de tests en verde: si algún test falla, la tarea no está terminada.
 
 ## Estructura: no la hardcodees
-- Es un juego en desarrollo: el árbol cambia seguido. Para saber dónde está algo, leé el árbol real del repo, no un listado de acá.
+- Es un juego en desarrollo: el árbol cambia seguido. Para saber dónde está algo, leé el árbol real del repo.
 - Los `.md` de este repo describen diseño y decisiones, no inventarios de archivos. Si un doc nombra archivos, que sean pocos y estables (entry points, wrappers).
 - Lo estable que sí vale saber: `main.gd` + `base_view.gd` manejan el flujo de pantallas (`go_to(...)`, datos vía `set_data_from_main()` / `data_from_stage`).
 

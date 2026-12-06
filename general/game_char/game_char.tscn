@@ -5,8 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://hobagag3w2cg" path="res://characters/base/base_char.tscn" id="3_base_char"]
 [ext_resource type="Script" uid="uid://b6ioglvuw2frg" path="res://general/char_controlable/char_controlable.gd" id="4_controlable"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_meshtest"]
+albedo_color = Color(0.9098, 0.451, 0.0471, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_meshtest"]
+radius = 0.2
+height = 0.4
+
 [node name="GameChar" type="Node3D" unique_id=1359301325]
 script = ExtResource("1_game_char")
+
+[node name="MeshTest" type="MeshInstance3D" parent="." unique_id=1876543210]
+visible = false
+material_override = SubResource("StandardMaterial3D_meshtest")
+mesh = SubResource("SphereMesh_meshtest")
 
 [node name="CharControlable" type="Node3D" parent="." unique_id=340704014 node_paths=PackedStringArray("body", "holder", "aim_ref", "actor", "steal_hand")]
 script = ExtResource("4_controlable")
