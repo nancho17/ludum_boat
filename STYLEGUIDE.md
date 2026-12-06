@@ -1,17 +1,26 @@
 # STYLEGUIDE — Portal 2 / vectorheart
 
 Decidido 2026-11-03. Aplica a Basket Multi (AGDG MVP).
+Ampliado 2026-11-30: la premisa, los escenarios y la dirección de rendering viven en
+`docs/BASKET_MULTI.md`. Esta guía conserva los valores concretos; el documento central
+explica el alcance nuevo y las decisiones todavía abiertas.
 
 Referencias: **Portal 2** (materiales y luz), **Marathon / vectorheart** (líneas y UI,
-vía **CICADAMATA** y **Antireal**). Personajes: robots hard-surface.
+vía **CICADAMATA** y **Antireal**), y **Mirror's Edge** (arquitectura, luz y contraste).
+Personajes: robots hard-surface.
 
 ## Reglas duras
 
-1. **7 colores y ninguno más.** Si necesitás un octavo, es un error de diseño.
-2. **Cero albedo textures.** Todo plano o con shader procedural.
+1. **7 colores para arquitectura y sistema gráfico.** Cualquier excepción de material
+   especial (por ejemplo, hielo texturizado) se define por mapa, no como una tinta nueva
+   del lenguaje visual.
+2. **Arquitectura sin albedo textures.** Todo plano o con shader procedural; materiales
+   especiales pueden usar PBR texturizado como excepción explícita y evaluada.
 3. **70% claro / 25% oscuro / 5% naranja.** Si el naranja pasa del 5%, deja de ser Portal.
 4. **Nada de emisivos fuertes.** Energía 1.2–2.5. Hoy la escena tiene 16 y 11.73: eso es neón, no Portal.
 5. **Sombras oscuras y duras.** La luz fuerte con sombra marcada es lo que hace que se lea Portal 2.
+6. **Geometría y post-proceso con propósito.** La arquitectura visual sí puede crecer o
+   romperse; cada efecto nativo se evalúa individualmente, sin activar todo en lote.
 
 ## Paleta
 
@@ -80,9 +89,11 @@ Si querés que el borde brille, agregá al final de `fragment()`:
 EMISSION = grid * 2.0;
 ```
 
-**Cómo se rompe la pared**: no modelar. Un panel blanco + detrás un plano oscuro, y
-al panel blanco le faltan caras (o usás un `CSGCombiner3D` con una resta). El borde
-expuesto se cubre con el shader naranja de arriba.
+**Cómo se rompe la pared**: separar daño macro y detalle. El daño macro sí se modela
+con módulos faltantes, aberturas y estructura expuesta; determina la silueta y la entrada
+de luz. Para una rotura local alcanza con un panel blanco + detrás un plano oscuro, al
+panel le faltan caras (o se usa un `CSGCombiner3D` con una resta). El naranja se reserva
+a información o energía funcional, no a todas las grietas.
 
 ## Aro (elemento signature)
 
@@ -118,7 +129,11 @@ expuesto se cubre con el shader naranja de arriba.
 
 ## Qué NO hacer
 
-- No comprar packs de assets para esto.
-- No agregar outline, toon shading ni post-proceso nuevo.
+- No comprar packs de assets para resolver la identidad visual; un material especial
+  puntual (como hielo) requiere evaluación de calidad y licencia.
+- No agregar outline, toon shading global ni post-procesos en lote. Cada efecto debe
+  resolver un problema observado y tener comparación antes/después.
 - No tocar `addons/`.
-- No cambiar la forma de la cancha: el estilo es material y luz, no geometría nueva.
+- No cambiar dimensiones ni colisiones del área jugable durante lookdev sin una tarea
+  explícita. La envolvente arquitectónica y el daño visual sí pueden crecer; ver
+  `docs/BASKET_MULTI.md`.

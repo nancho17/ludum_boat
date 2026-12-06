@@ -12,6 +12,8 @@ func run(h) -> void:
 	h.expect(h.ball != null, "court_01 sin ball (prop del root)")
 	h.expect(h.player != null, "court_01 sin game_char (prop del root)")
 	h.expect(h.bot != null, "court_01 sin bot (grupo 'bot')")
+	if h.player != null:
+		h.expect(h.player.get_cam() != null, "game_char sin cámara válida")
 	if h.failed:
 		return
 	await h.pump(30)

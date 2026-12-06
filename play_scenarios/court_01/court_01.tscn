@@ -2,94 +2,89 @@
 
 [ext_resource type="Script" uid="uid://c07jjnlm12pie" path="res://play_scenarios/court_01/court.gd" id="1_mctva"]
 [ext_resource type="Environment" uid="uid://i18reu5ancuj" path="res://general/env/court_enviroment.tres" id="2_ghhgp"]
-[ext_resource type="Script" uid="uid://c2g6hf3jm1vyq" path="res://general/game_char/game_char.gd" id="3_2o06e"]
+[ext_resource type="PackedScene" uid="uid://cl7qlibeexmw2" path="res://general/game_char/game_char.tscn" id="3_game_char"]
 [ext_resource type="Shader" uid="uid://hplknvfbihej" path="res://play_scenarios/grid_protos.gdshader" id="3_x2ypo"]
 [ext_resource type="PackedScene" uid="uid://mfjr7cirxehk" path="res://general/basket_ball/basket_pupet.tscn" id="4_mubyh"]
-[ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="6_qi28u"]
 [ext_resource type="Script" uid="uid://bq8qyxu3o7c8r" path="res://play_scenarios/court_01/score_area.gd" id="7_35tw5"]
-[ext_resource type="Script" uid="uid://cwupy8xl2psal" path="res://general/bot/bot.gd" id="8_bot"]
-[ext_resource type="PackedScene" uid="uid://dld16x5cyd74j" path="res://characters/base/UAL1_Standard.glb" id="9_umaam"]
-[ext_resource type="Script" uid="uid://b6ioglvuw2frg" path="res://general/char_controlable/char_controlable.gd" id="10_cc3ql"]
-[ext_resource type="Shader" uid="uid://cqky61eusg228" path="res://general/env/plastic.gdshader" id="11_plastic"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_plastic"]
-render_priority = 0
-shader = ExtResource("11_plastic")
-shader_parameter/plastic_color = Color(0.9137, 0.902, 0.8745, 1)
-shader_parameter/albedo_variation = 0.06
-shader_parameter/base_alpha = 0.42
-shader_parameter/fresnel_power = 2.5
-shader_parameter/fresnel_alpha = 0.92
-shader_parameter/roughness_min = 0.28
-shader_parameter/roughness_max = 0.6
-shader_parameter/noise_scale = 3.0
-shader_parameter/noise_flow = 0.02
-shader_parameter/backlight_strength = 0.35
-shader_parameter/backlight_tint = Color(0.949, 0.9412, 0.9216, 1)
-shader_parameter/wind_strength = 0.1
-shader_parameter/wind_speed = 1.0
-shader_parameter/wind_frequency = 2.4
-shader_parameter/flutter = 0.35
-shader_parameter/pin_power = 1.6
-shader_parameter/use_vertex_pin = false
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_plastic"]
-material = SubResource("ShaderMaterial_plastic")
-size = Vector2(4.5, 3.2)
-subdivide_width = 24
-subdivide_depth = 24
+[ext_resource type="PackedScene" uid="uid://drdq25mb37rcp" path="res://general/bot/bot.tscn" id="8_bot"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2o06e"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmu57"]
-no_depth_test = true
-albedo_color = Color(0.36033344, 0.141, 0.47, 1)
-emission_enabled = true
-emission = Color(0.7304733, 0.77, 0.17710002, 1)
-emission_energy_multiplier = 11.73
+[sub_resource type="TorusMesh" id="TorusMesh_2x2u2"]
+inner_radius = 0.7
+outer_radius = 0.8
 
-[sub_resource type="SphereMesh" id="SphereMesh_jrh53"]
-material = SubResource("StandardMaterial3D_mmu57")
-radius = 0.2
-height = 0.4
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2x2u2"]
+points = PackedVector3Array(0.3301587, 0.03887149, 0.76186246, 0.45710307, -0.011894819, 0.48253965, 0.45710307, 0.013482121, 0.48253965, 0, -0.037284188, 0.6856894, 0.5079067, -0.062673554, 0.6349504, 0, 0.064260855, 0.71105886, 0.634851, 0.064260855, 0.5079738, 0, -0.037284188, 0.81269836, 0.634851, -0.062673554, 0.48253965, 0.1778772, 0.064260855, 0.7872642, 0.1778772, -0.062673554, 0.7872642, 0, -0.062673554, 0.71105886, 0.5079067, 0.064260855, 0.48253965, 0.48244023, -0.062673554, 0.48253965, 0.5079067, -0.037284188, 0.6602876, 0, 0.03887149, 0.81269836, 0.25401795, -0.037284188, 0.7872642, 0.5079067, 0.064260855, 0.6349504, 0, 0.03887149, 0.6856894, 0.6603174, -0.037284188, 0.5079738, 0.15241078, 0.013482121, 0.81269836, 0.53330845, 0.03887149, 0.6349504, 0.634851, 0.064260855, 0.48253965, 0.43163663, -0.037284188, 0.71105886, 0, -0.062673554, 0.7872642, 0, 0.064260855, 0.7872642, 0.15241078, -0.037284188, 0.81269836, 0.27941975, -0.062673554, 0.76186246, 0.6603174, 0.013482121, 0.5079738, 0.27941975, 0.064260855, 0.76186246, 0.43163663, 0.013482121, 0.71105886, 0.3301587, -0.037284188, 0.76186246)
 
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_2o06e"]
-auto_exposure_enabled = true
-auto_exposure_scale = 0.95
-auto_exposure_speed = 0.85
-dof_blur_far_enabled = true
-dof_blur_far_distance = 400.0
-dof_blur_near_distance = 0.5
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2o06e"]
+points = PackedVector3Array(0.48253965, -0.011894819, 0.48253965, 0.81269836, 0.013482121, 0.1524232, 0.7872642, 0.03887149, 0.25388122, 0.71105886, 0.064260855, 0, 0.71105886, -0.062673554, 0, 0.6856894, -0.062673554, 0.43171617, 0.6349504, 0.064260855, 0.48253965, 0.5079738, 0.064260855, 0.45712793, 0.5079738, -0.062673554, 0.48253965, 0.81269836, -0.037284188, 0, 0.7872642, 0.064260855, 0, 0.6856894, 0.03887149, 0, 0.7872642, -0.062673554, 0.17783494, 0.71105886, -0.037284188, 0.43171617, 0.6856894, -0.037284188, 0, 0.48253965, -0.011894819, 0.45712793, 0.6349504, -0.062673554, 0.48253965, 0.6856894, 0.064260855, 0.43171617, 0.76186246, -0.037284188, 0.33011645, 0.7872642, 0.064260855, 0.17783494, 0.736493, 0.03887149, 0.38093993, 0.81269836, 0.03887149, 0, 0.81269836, -0.037284188, 0.1524232, 0.5079738, -0.062673554, 0.45712793, 0.7872642, -0.062673554, 0, 0.6602876, 0.03887149, 0.48253965, 0.48253965, 0.013482121, 0.45712793, 0.5079738, 0.064260855, 0.48253965, 0.76186246, 0.064260855, 0.2793402, 0.81269836, 0.03887149, 0.12701148, 0.76186246, -0.062673554, 0.2793402, 0.6602876, -0.037284188, 0.48253965)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrh53"]
-cull_mode = 2
-no_depth_test = true
-albedo_color = Color(1, 0.216, 0.02, 1)
-metallic = 0.09
-roughness = 0.69
-emission_enabled = true
-emission = Color(0.49, 0.47334, 0.2401, 1)
-emission_energy_multiplier = 16.0
-emission_operator = 1
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_35tw5"]
+points = PackedVector3Array(-0.12701148, 0.03887149, 0.81269836, -0.48253965, -0.011894819, 0.48253965, -0.48253965, 0.013482121, 0.48253965, 0, -0.037284188, 0.6856894, -0.43171617, -0.062673554, 0.6856894, 0, 0.064260855, 0.71105886, -0.48253965, 0.064260855, 0.6349504, 0, -0.062673554, 0.7872642, -0.48253965, -0.062673554, 0.5079738, -0.45712793, 0.064260855, 0.5079738, -0.33011645, -0.037284188, 0.76186246, -0.2793402, 0.064260855, 0.76186246, 0, 0.064260855, 0.7872642, 0, 0.03887149, 0.6856894, -0.1524232, -0.037284188, 0.81269836, -0.48253965, -0.037284188, 0.6602876, -0.38093993, 0.03887149, 0.736493, 0, -0.062673554, 0.71105886, -0.45712793, -0.011894819, 0.48253965, 0, -0.037284188, 0.81269836, -0.17783494, -0.062673554, 0.7872642, -0.25388122, 0.03887149, 0.7872642, -0.45712793, -0.062673554, 0.5079738, -0.45712793, 0.013482121, 0.48253965, -0.43171617, -0.037284188, 0.71105886, -0.45712793, 0.03887149, 0.6856894, 0, 0.03887149, 0.81269836, -0.48253965, -0.062673554, 0.6349504, -0.48253965, 0.064260855, 0.5079738, -0.17783494, 0.064260855, 0.7872642, -0.43171617, 0.064260855, 0.6856894, -0.2793402, -0.062673554, 0.76186246)
 
-[sub_resource type="BoxMesh" id="BoxMesh_mmu57"]
-material = SubResource("StandardMaterial3D_jrh53")
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mmu57"]
+points = PackedVector3Array(-0.81269836, 0.013482121, 0.15241078, -0.48253965, 0.013482121, 0.6603174, -0.48253965, -0.037284188, 0.6603174, -0.6856894, 0.03887149, 0, -0.71105886, -0.062673554, 0, -0.6856894, -0.062673554, 0.43163663, -0.6349504, 0.064260855, 0.5079067, -0.48253965, -0.062673554, 0.48244023, -0.48253965, 0.064260855, 0.5079067, -0.7872642, 0.064260855, 0, -0.7872642, -0.062673554, 0, -0.76186246, 0.03887149, 0.3301587, -0.7872642, -0.037284188, 0.25401795, -0.6602876, -0.037284188, 0.5079067, -0.5079738, 0.064260855, 0.634851, -0.5079738, -0.062673554, 0.634851, -0.48253965, 0.013482121, 0.45710307, -0.6856894, -0.037284188, 0, -0.7872642, 0.064260855, 0.1778772, -0.71105886, 0.064260855, 0, -0.81269836, -0.037284188, 0, -0.5079738, 0.013482121, 0.6603174, -0.7872642, -0.062673554, 0.1778772, -0.6349504, 0.03887149, 0.53330845, -0.81269836, 0.03887149, 0, -0.71105886, -0.037284188, 0.43163663, -0.81269836, -0.037284188, 0.15241078, -0.5079738, -0.037284188, 0.6603174, -0.76186246, 0.064260855, 0.27941975, -0.48253965, 0.064260855, 0.634851, -0.76186246, -0.037284188, 0.3301587, -0.71105886, 0.013482121, 0.43163663)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35tw5"]
-cull_mode = 2
-no_depth_test = true
-albedo_color = Color(1, 0.216, 0.02, 1)
-metallic = 0.09
-roughness = 0.69
-emission_enabled = true
-emission = Color(0.49, 0.47334, 0.2401, 1)
-emission_energy_multiplier = 16.0
-emission_operator = 1
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jrh53"]
+points = PackedVector3Array(0.53337556, 0.03887149, -0.634851, 0.81269836, 0.03887149, 0, 0.81269836, -0.037284188, 0, 0.48253965, 0.013482121, -0.45710307, 0.6856894, -0.062673554, -0.43163663, 0.48253965, -0.062673554, -0.48244023, 0.6856894, 0.03887149, 0, 0.76186246, 0.064260855, -0.27941975, 0.71105886, -0.062673554, 0, 0.48253965, 0.064260855, -0.5079067, 0.48253965, -0.062673554, -0.634851, 0.71105886, 0.064260855, 0, 0.76186246, -0.037284188, -0.3301587, 0.6602876, 0.013482121, -0.5079067, 0.48253965, 0.064260855, -0.634851, 0.7872642, -0.062673554, -0.1778772, 0.81269836, 0.013482121, -0.15241078, 0.6856894, -0.037284188, 0, 0.5079738, -0.037284188, -0.6603174, 0.6349504, 0.064260855, -0.5079067, 0.76186246, 0.03887149, -0.3301587, 0.6602876, -0.037284188, -0.5079067, 0.7872642, 0.064260855, 0, 0.81269836, -0.037284188, -0.15241078, 0.7872642, -0.062673554, 0, 0.81269836, 0.03887149, -0.12700897, 0.6349504, -0.062673554, -0.5079067, 0.71105886, -0.037284188, -0.43163663, 0.7872642, 0.03887149, -0.25401795, 0.48253965, 0.013482121, -0.6603174, 0.7872642, 0.064260855, -0.1778772, 0.736493, 0.03887149, -0.38089767)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jar1g"]
-material = SubResource("StandardMaterial3D_35tw5")
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g4x8v"]
+points = PackedVector3Array(0.48253965, 0.03887149, -0.6602876, 0, -0.037284188, -0.81269836, 0, 0.03887149, -0.81269836, 0.45712793, 0.013482121, -0.48253965, 0.48253965, -0.062673554, -0.6349504, 0, -0.062673554, -0.71105886, 0, 0.064260855, -0.71105886, 0.25388122, -0.037284188, -0.7872642, 0.48253965, -0.062673554, -0.5079738, 0.48253965, 0.064260855, -0.5079738, 0.2793402, 0.064260855, -0.76186246, 0, -0.037284188, -0.6856894, 0.17783494, -0.062673554, -0.7872642, 0.43171617, -0.037284188, -0.71105886, 0, 0.03887149, -0.6856894, 0.1524232, 0.013482121, -0.81269836, 0.33011645, 0.03887149, -0.76186246, 0.48253965, 0.064260855, -0.6349504, 0, 0.064260855, -0.7872642, 0.45712793, -0.062673554, -0.5079738, 0.45712793, 0.064260855, -0.5079738, 0, -0.062673554, -0.7872642, 0.45712793, -0.011894819, -0.48253965, 0.1524232, -0.037284188, -0.81269836, 0.12701148, 0.03887149, -0.81269836, 0.2793402, -0.062673554, -0.76186246, 0.38093993, 0.03887149, -0.736493, 0.33011645, -0.037284188, -0.76186246, 0.43171617, 0.064260855, -0.6856894, 0.17783494, 0.064260855, -0.7872642, 0.25388122, 0.03887149, -0.7872642, 0.48253965, -0.011894819, -0.48253965)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tr1bv"]
+points = PackedVector3Array(-0.76186246, -0.037284188, -0.33011645, -0.48253965, 0.013482121, -0.45712793, -0.48253965, -0.011894819, -0.45712793, -0.6856894, 0.03887149, 0, -0.6856894, 0.064260855, -0.43171617, -0.71105886, -0.062673554, 0, -0.81269836, 0.03887149, 0, -0.6349504, -0.062673554, -0.48253965, -0.5079738, 0.064260855, -0.48253965, -0.5079738, -0.062673554, -0.48253965, -0.7872642, -0.062673554, 0, -0.71105886, 0.064260855, 0, -0.7872642, 0.064260855, -0.17783494, -0.81269836, -0.037284188, -0.1524232, -0.6602876, 0.03887149, -0.48253965, -0.6856894, -0.037284188, 0, -0.76186246, 0.03887149, -0.33011645, -0.76186246, -0.062673554, -0.2793402, -0.71105886, -0.037284188, -0.43171617, -0.81269836, 0.03887149, -0.12701148, -0.5079738, -0.062673554, -0.45712793, -0.5079738, 0.064260855, -0.45712793, -0.7872642, 0.064260855, 0, -0.81269836, -0.037284188, 0, -0.7872642, 0.03887149, -0.25388122, -0.6349504, 0.064260855, -0.48253965, -0.71105886, 0.013482121, -0.43171617, -0.7872642, -0.062673554, -0.17783494, -0.76186246, 0.064260855, -0.2793402, -0.48253965, 0.013482121, -0.48253965, -0.6602876, -0.037284188, -0.48253965, -0.6856894, -0.062673554, -0.43171617)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ltbnm"]
+points = PackedVector3Array(-0.6603174, 0.013482121, -0.48253965, -0.15241078, -0.037284188, -0.81269836, -0.15241078, 0.013482121, -0.81269836, 0, -0.037284188, -0.6856894, 0, 0.064260855, -0.71105886, -0.48244023, -0.062673554, -0.48253965, -0.5079067, 0.064260855, -0.48253965, -0.43163663, 0.064260855, -0.6856894, -0.5079067, -0.062673554, -0.6349504, 0, -0.062673554, -0.7872642, 0, 0.064260855, -0.7872642, -0.43163663, -0.037284188, -0.71105886, -0.6603174, -0.037284188, -0.5079738, -0.634851, 0.064260855, -0.5079738, -0.45710307, 0.013482121, -0.48253965, -0.3301587, 0.03887149, -0.76186246, -0.53330845, 0.03887149, -0.6349504, 0, 0.03887149, -0.6856894, -0.27941975, -0.062673554, -0.76186246, 0, -0.062673554, -0.71105886, -0.634851, -0.062673554, -0.48253965, -0.1778772, 0.064260855, -0.7872642, 0, 0.03887149, -0.81269836, -0.5079067, -0.037284188, -0.6602876, -0.3301587, -0.037284188, -0.76186246, 0, -0.037284188, -0.81269836, -0.634851, 0.03887149, -0.53337556, -0.634851, 0.064260855, -0.48253965, -0.43163663, 0.013482121, -0.71105886, -0.25401795, 0.03887149, -0.7872642, -0.45710307, -0.011894819, -0.48253965, -0.12700897, 0.03887149, -0.81269836)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35tw5"]
+rough = true
+absorbent = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ubrtp"]
+size = Vector3(1, 5, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_08cdy"]
+height = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1gj3"]
+render_priority = 0
+shader = ExtResource("3_x2ypo")
+shader_parameter/subdivisions = 32.0
+shader_parameter/grid_width = 0.02
+shader_parameter/background_color = Color(0.283887, 0.0872481, 0.20765, 1)
+shader_parameter/background_color_two = Color(0.1, 0.1, 0.1, 1)
+shader_parameter/grid_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/dashed_scale_x = 0.02
+shader_parameter/dashed_scale_y = 0.02
+shader_parameter/dashed_count_x = 1.0
+shader_parameter/dashed_count_y = 1.0
+shader_parameter/point_width = 0.021
+shader_parameter/point_color = Color(0, 0, 0, 1)
+shader_parameter/point_scale_x = 0.05
+shader_parameter/point_scale_y = 0.05
+shader_parameter/inside_width = 0.01
+shader_parameter/inside_subdivisions = 6.0
+shader_parameter/inside_color = Color(0.4, 0.4, 0.4, 1)
+shader_parameter/in_dashed_scale_x = 0.3
+shader_parameter/in_dashed_scale_y = 0.3
+shader_parameter/in_dashed_count_x = 6.0
+shader_parameter/in_dashed_count_y = 6.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2o06e"]
+size = Vector3(0.1, 3, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2x2u2"]
+size = Vector3(0.1, 3, 4)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_umaam"]
+height = 0.5
+radius = 0.85
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sitsu"]
+height = 0.5
+radius = 0.85
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p2b5u"]
 size = Vector3(4, 1, 2)
@@ -180,118 +175,12 @@ shader_parameter/in_dashed_count_y = 6.0
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_u06aa"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_umaam"]
-height = 0.5
-radius = 0.85
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_sitsu"]
-height = 0.5
-radius = 0.85
-
-[sub_resource type="TorusMesh" id="TorusMesh_2x2u2"]
-inner_radius = 0.7
-outer_radius = 0.8
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2x2u2"]
-points = PackedVector3Array(0.3301587, 0.03887149, 0.76186246, 0.45710307, -0.011894819, 0.48253965, 0.45710307, 0.013482121, 0.48253965, 0, -0.037284188, 0.6856894, 0.5079067, -0.062673554, 0.6349504, 0, 0.064260855, 0.71105886, 0.634851, 0.064260855, 0.5079738, 0, -0.037284188, 0.81269836, 0.634851, -0.062673554, 0.48253965, 0.1778772, 0.064260855, 0.7872642, 0.1778772, -0.062673554, 0.7872642, 0, -0.062673554, 0.71105886, 0.5079067, 0.064260855, 0.48253965, 0.48244023, -0.062673554, 0.48253965, 0.5079067, -0.037284188, 0.6602876, 0, 0.03887149, 0.81269836, 0.25401795, -0.037284188, 0.7872642, 0.5079067, 0.064260855, 0.6349504, 0, 0.03887149, 0.6856894, 0.6603174, -0.037284188, 0.5079738, 0.15241078, 0.013482121, 0.81269836, 0.53330845, 0.03887149, 0.6349504, 0.634851, 0.064260855, 0.48253965, 0.43163663, -0.037284188, 0.71105886, 0, -0.062673554, 0.7872642, 0, 0.064260855, 0.7872642, 0.15241078, -0.037284188, 0.81269836, 0.27941975, -0.062673554, 0.76186246, 0.6603174, 0.013482121, 0.5079738, 0.27941975, 0.064260855, 0.76186246, 0.43163663, 0.013482121, 0.71105886, 0.3301587, -0.037284188, 0.76186246)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2o06e"]
-points = PackedVector3Array(0.48253965, -0.011894819, 0.48253965, 0.81269836, 0.013482121, 0.1524232, 0.7872642, 0.03887149, 0.25388122, 0.71105886, 0.064260855, 0, 0.71105886, -0.062673554, 0, 0.6856894, -0.062673554, 0.43171617, 0.6349504, 0.064260855, 0.48253965, 0.5079738, 0.064260855, 0.45712793, 0.5079738, -0.062673554, 0.48253965, 0.81269836, -0.037284188, 0, 0.7872642, 0.064260855, 0, 0.6856894, 0.03887149, 0, 0.7872642, -0.062673554, 0.17783494, 0.71105886, -0.037284188, 0.43171617, 0.6856894, -0.037284188, 0, 0.48253965, -0.011894819, 0.45712793, 0.6349504, -0.062673554, 0.48253965, 0.6856894, 0.064260855, 0.43171617, 0.76186246, -0.037284188, 0.33011645, 0.7872642, 0.064260855, 0.17783494, 0.736493, 0.03887149, 0.38093993, 0.81269836, 0.03887149, 0, 0.81269836, -0.037284188, 0.1524232, 0.5079738, -0.062673554, 0.45712793, 0.7872642, -0.062673554, 0, 0.6602876, 0.03887149, 0.48253965, 0.48253965, 0.013482121, 0.45712793, 0.5079738, 0.064260855, 0.48253965, 0.76186246, 0.064260855, 0.2793402, 0.81269836, 0.03887149, 0.12701148, 0.76186246, -0.062673554, 0.2793402, 0.6602876, -0.037284188, 0.48253965)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_35tw5"]
-points = PackedVector3Array(-0.12701148, 0.03887149, 0.81269836, -0.48253965, -0.011894819, 0.48253965, -0.48253965, 0.013482121, 0.48253965, 0, -0.037284188, 0.6856894, -0.43171617, -0.062673554, 0.6856894, 0, 0.064260855, 0.71105886, -0.48253965, 0.064260855, 0.6349504, 0, -0.062673554, 0.7872642, -0.48253965, -0.062673554, 0.5079738, -0.45712793, 0.064260855, 0.5079738, -0.33011645, -0.037284188, 0.76186246, -0.2793402, 0.064260855, 0.76186246, 0, 0.064260855, 0.7872642, 0, 0.03887149, 0.6856894, -0.1524232, -0.037284188, 0.81269836, -0.48253965, -0.037284188, 0.6602876, -0.38093993, 0.03887149, 0.736493, 0, -0.062673554, 0.71105886, -0.45712793, -0.011894819, 0.48253965, 0, -0.037284188, 0.81269836, -0.17783494, -0.062673554, 0.7872642, -0.25388122, 0.03887149, 0.7872642, -0.45712793, -0.062673554, 0.5079738, -0.45712793, 0.013482121, 0.48253965, -0.43171617, -0.037284188, 0.71105886, -0.45712793, 0.03887149, 0.6856894, 0, 0.03887149, 0.81269836, -0.48253965, -0.062673554, 0.6349504, -0.48253965, 0.064260855, 0.5079738, -0.17783494, 0.064260855, 0.7872642, -0.43171617, 0.064260855, 0.6856894, -0.2793402, -0.062673554, 0.76186246)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mmu57"]
-points = PackedVector3Array(-0.81269836, 0.013482121, 0.15241078, -0.48253965, 0.013482121, 0.6603174, -0.48253965, -0.037284188, 0.6603174, -0.6856894, 0.03887149, 0, -0.71105886, -0.062673554, 0, -0.6856894, -0.062673554, 0.43163663, -0.6349504, 0.064260855, 0.5079067, -0.48253965, -0.062673554, 0.48244023, -0.48253965, 0.064260855, 0.5079067, -0.7872642, 0.064260855, 0, -0.7872642, -0.062673554, 0, -0.76186246, 0.03887149, 0.3301587, -0.7872642, -0.037284188, 0.25401795, -0.6602876, -0.037284188, 0.5079067, -0.5079738, 0.064260855, 0.634851, -0.5079738, -0.062673554, 0.634851, -0.48253965, 0.013482121, 0.45710307, -0.6856894, -0.037284188, 0, -0.7872642, 0.064260855, 0.1778772, -0.71105886, 0.064260855, 0, -0.81269836, -0.037284188, 0, -0.5079738, 0.013482121, 0.6603174, -0.7872642, -0.062673554, 0.1778772, -0.6349504, 0.03887149, 0.53330845, -0.81269836, 0.03887149, 0, -0.71105886, -0.037284188, 0.43163663, -0.81269836, -0.037284188, 0.15241078, -0.5079738, -0.037284188, 0.6603174, -0.76186246, 0.064260855, 0.27941975, -0.48253965, 0.064260855, 0.634851, -0.76186246, -0.037284188, 0.3301587, -0.71105886, 0.013482121, 0.43163663)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jrh53"]
-points = PackedVector3Array(0.53337556, 0.03887149, -0.634851, 0.81269836, 0.03887149, 0, 0.81269836, -0.037284188, 0, 0.48253965, 0.013482121, -0.45710307, 0.6856894, -0.062673554, -0.43163663, 0.48253965, -0.062673554, -0.48244023, 0.6856894, 0.03887149, 0, 0.76186246, 0.064260855, -0.27941975, 0.71105886, -0.062673554, 0, 0.48253965, 0.064260855, -0.5079067, 0.48253965, -0.062673554, -0.634851, 0.71105886, 0.064260855, 0, 0.76186246, -0.037284188, -0.3301587, 0.6602876, 0.013482121, -0.5079067, 0.48253965, 0.064260855, -0.634851, 0.7872642, -0.062673554, -0.1778772, 0.81269836, 0.013482121, -0.15241078, 0.6856894, -0.037284188, 0, 0.5079738, -0.037284188, -0.6603174, 0.6349504, 0.064260855, -0.5079067, 0.76186246, 0.03887149, -0.3301587, 0.6602876, -0.037284188, -0.5079067, 0.7872642, 0.064260855, 0, 0.81269836, -0.037284188, -0.15241078, 0.7872642, -0.062673554, 0, 0.81269836, 0.03887149, -0.12700897, 0.6349504, -0.062673554, -0.5079067, 0.71105886, -0.037284188, -0.43163663, 0.7872642, 0.03887149, -0.25401795, 0.48253965, 0.013482121, -0.6603174, 0.7872642, 0.064260855, -0.1778772, 0.736493, 0.03887149, -0.38089767)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g4x8v"]
-points = PackedVector3Array(0.48253965, 0.03887149, -0.6602876, 0, -0.037284188, -0.81269836, 0, 0.03887149, -0.81269836, 0.45712793, 0.013482121, -0.48253965, 0.48253965, -0.062673554, -0.6349504, 0, -0.062673554, -0.71105886, 0, 0.064260855, -0.71105886, 0.25388122, -0.037284188, -0.7872642, 0.48253965, -0.062673554, -0.5079738, 0.48253965, 0.064260855, -0.5079738, 0.2793402, 0.064260855, -0.76186246, 0, -0.037284188, -0.6856894, 0.17783494, -0.062673554, -0.7872642, 0.43171617, -0.037284188, -0.71105886, 0, 0.03887149, -0.6856894, 0.1524232, 0.013482121, -0.81269836, 0.33011645, 0.03887149, -0.76186246, 0.48253965, 0.064260855, -0.6349504, 0, 0.064260855, -0.7872642, 0.45712793, -0.062673554, -0.5079738, 0.45712793, 0.064260855, -0.5079738, 0, -0.062673554, -0.7872642, 0.45712793, -0.011894819, -0.48253965, 0.1524232, -0.037284188, -0.81269836, 0.12701148, 0.03887149, -0.81269836, 0.2793402, -0.062673554, -0.76186246, 0.38093993, 0.03887149, -0.736493, 0.33011645, -0.037284188, -0.76186246, 0.43171617, 0.064260855, -0.6856894, 0.17783494, 0.064260855, -0.7872642, 0.25388122, 0.03887149, -0.7872642, 0.48253965, -0.011894819, -0.48253965)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tr1bv"]
-points = PackedVector3Array(-0.76186246, -0.037284188, -0.33011645, -0.48253965, 0.013482121, -0.45712793, -0.48253965, -0.011894819, -0.45712793, -0.6856894, 0.03887149, 0, -0.6856894, 0.064260855, -0.43171617, -0.71105886, -0.062673554, 0, -0.81269836, 0.03887149, 0, -0.6349504, -0.062673554, -0.48253965, -0.5079738, 0.064260855, -0.48253965, -0.5079738, -0.062673554, -0.48253965, -0.7872642, -0.062673554, 0, -0.71105886, 0.064260855, 0, -0.7872642, 0.064260855, -0.17783494, -0.81269836, -0.037284188, -0.1524232, -0.6602876, 0.03887149, -0.48253965, -0.6856894, -0.037284188, 0, -0.76186246, 0.03887149, -0.33011645, -0.76186246, -0.062673554, -0.2793402, -0.71105886, -0.037284188, -0.43171617, -0.81269836, 0.03887149, -0.12701148, -0.5079738, -0.062673554, -0.45712793, -0.5079738, 0.064260855, -0.45712793, -0.7872642, 0.064260855, 0, -0.81269836, -0.037284188, 0, -0.7872642, 0.03887149, -0.25388122, -0.6349504, 0.064260855, -0.48253965, -0.71105886, 0.013482121, -0.43171617, -0.7872642, -0.062673554, -0.17783494, -0.76186246, 0.064260855, -0.2793402, -0.48253965, 0.013482121, -0.48253965, -0.6602876, -0.037284188, -0.48253965, -0.6856894, -0.062673554, -0.43171617)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ltbnm"]
-points = PackedVector3Array(-0.6603174, 0.013482121, -0.48253965, -0.15241078, -0.037284188, -0.81269836, -0.15241078, 0.013482121, -0.81269836, 0, -0.037284188, -0.6856894, 0, 0.064260855, -0.71105886, -0.48244023, -0.062673554, -0.48253965, -0.5079067, 0.064260855, -0.48253965, -0.43163663, 0.064260855, -0.6856894, -0.5079067, -0.062673554, -0.6349504, 0, -0.062673554, -0.7872642, 0, 0.064260855, -0.7872642, -0.43163663, -0.037284188, -0.71105886, -0.6603174, -0.037284188, -0.5079738, -0.634851, 0.064260855, -0.5079738, -0.45710307, 0.013482121, -0.48253965, -0.3301587, 0.03887149, -0.76186246, -0.53330845, 0.03887149, -0.6349504, 0, 0.03887149, -0.6856894, -0.27941975, -0.062673554, -0.76186246, 0, -0.062673554, -0.71105886, -0.634851, -0.062673554, -0.48253965, -0.1778772, 0.064260855, -0.7872642, 0, 0.03887149, -0.81269836, -0.5079067, -0.037284188, -0.6602876, -0.3301587, -0.037284188, -0.76186246, 0, -0.037284188, -0.81269836, -0.634851, 0.03887149, -0.53337556, -0.634851, 0.064260855, -0.48253965, -0.43163663, 0.013482121, -0.71105886, -0.25401795, 0.03887149, -0.7872642, -0.45710307, -0.011894819, -0.48253965, -0.12700897, 0.03887149, -0.81269836)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35tw5"]
-rough = true
-absorbent = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ubrtp"]
-size = Vector3(1, 5, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_08cdy"]
-height = 5.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1gj3"]
-render_priority = 0
-shader = ExtResource("3_x2ypo")
-shader_parameter/subdivisions = 32.0
-shader_parameter/grid_width = 0.02
-shader_parameter/background_color = Color(0.283887, 0.0872481, 0.20765, 1)
-shader_parameter/background_color_two = Color(0.1, 0.1, 0.1, 1)
-shader_parameter/grid_color = Color(0.5, 0.5, 0.5, 1)
-shader_parameter/dashed_scale_x = 0.02
-shader_parameter/dashed_scale_y = 0.02
-shader_parameter/dashed_count_x = 1.0
-shader_parameter/dashed_count_y = 1.0
-shader_parameter/point_width = 0.021
-shader_parameter/point_color = Color(0, 0, 0, 1)
-shader_parameter/point_scale_x = 0.05
-shader_parameter/point_scale_y = 0.05
-shader_parameter/inside_width = 0.01
-shader_parameter/inside_subdivisions = 6.0
-shader_parameter/inside_color = Color(0.4, 0.4, 0.4, 1)
-shader_parameter/in_dashed_scale_x = 0.3
-shader_parameter/in_dashed_scale_y = 0.3
-shader_parameter/in_dashed_count_x = 6.0
-shader_parameter/in_dashed_count_y = 6.0
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_2o06e"]
-size = Vector3(0.1, 3, 4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2x2u2"]
-size = Vector3(0.1, 3, 4)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bot"]
-radius = 0.4
-height = 1.8
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_bot"]
-radius = 0.4
-height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bot"]
-albedo_color = Color(0.3294, 0.3451, 0.3608, 1)
-metallic = 0.6
-roughness = 0.55
-
-[sub_resource type="BoxMesh" id="BoxMesh_bot"]
-size = Vector3(0.55, 0.35, 0.55)
-
 [node name="Basket_field" type="Node3D" unique_id=1227474444 node_paths=PackedStringArray("ball", "ball_spawn", "score_area", "game_char")]
 script = ExtResource("1_mctva")
-ball = NodePath("BasketPupet")
-ball_spawn = NodePath("BallSpawn")
-score_area = NodePath("LowerScoreArea")
-game_char = NodePath("GameChar")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777251781]
-environment = ExtResource("2_ghhgp")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1792554150]
-transform = Transform3D(-0.86602354, -0.43301603, 0.25000075, -0.11830243, 0.6632538, 0.7389852, -0.48580635, 0.6104028, -0.6256201, 0, 2.372118, 0)
-shadow_enabled = true
-directional_shadow_mode = 1
-directional_shadow_fade_start = 1.0
-directional_shadow_max_distance = 300.0
-
-[node name="PlasticProbe" type="MeshInstance3D" parent="." unique_id=1072761720]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7, 2.2, 2)
-mesh = SubResource("PlaneMesh_plastic")
+ball = NodePath("CourtEssential/BasketPupet")
+ball_spawn = NodePath("CourtEssential/BallSpawn")
+score_area = NodePath("CourtEssential/LowerScoreArea")
+game_char = NodePath("Agents/GameChar")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=591123117]
 
@@ -380,241 +269,180 @@ layout_mode = 2
 text = "2:00"
 horizontal_alignment = 1
 
-[node name="Camera3D3" type="Camera3D" parent="." unique_id=1215553995]
-transform = Transform3D(-0.95502, 0.236048, -0.179495, 0, 0.605294, 0.796002, 0.296541, 0.760198, -0.578068, -0.70066, 3.02419, -1.29052)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777251781]
+environment = ExtResource("2_ghhgp")
 
-[node name="Camera3D4" type="Camera3D" parent="." unique_id=860827115]
-transform = Transform3D(0.505998, 0.55678, -0.658759, 0, 0.763747, 0.645516, 0.862535, -0.326629, 0.386454, 4.61545, 3.17431, 10.377)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1792554150]
+transform = Transform3D(-0.86602354, -0.43301603, 0.25000075, -0.11830243, 0.6632538, 0.7389852, -0.48580635, 0.6104028, -0.6256201, 0, 2.372118, 0)
+light_energy = 0.78
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 300.0
 
-[node name="Camera3D5" type="Camera3D" parent="." unique_id=251952938]
-transform = Transform3D(0.0279643, -0.661764, 0.74919, 0, 0.749483, 0.662023, -0.999609, -0.018513, 0.0209588, 9.74757, 3.23586, 9.04518)
+[node name="CourtEssential" type="Node3D" parent="." unique_id=1470204853]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1757123672]
-transform = Transform3D(0.823109, 0.30683, -0.477857, 0, 0.84147, 0.540304, 0.567884, -0.444729, 0.692621, 5.82635, 1.42641, 8.78187)
+[node name="BallSpawn" type="Marker3D" parent="CourtEssential" unique_id=1817240038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.06, 0.84, 2.64)
 
-[node name="BasketPupet" parent="." unique_id=1676159570 instance=ExtResource("4_mubyh")]
-
-[node name="GameChar" type="Node3D" parent="." unique_id=1781251381 node_paths=PackedStringArray("basket_pupet", "target_score")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.817685, 0)
-script = ExtResource("3_2o06e")
-basket_pupet = NodePath("../BasketPupet")
-target_score = NodePath("../RingPost/RingTarget")
-
-[node name="Aefvt" type="MeshInstance3D" parent="GameChar" unique_id=1679823628]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.802812, 1.1180398, 0.87800014)
-mesh = SubResource("SphereMesh_jrh53")
-skeleton = NodePath("../Character")
-
-[node name="Character" parent="GameChar" unique_id=882411432 node_paths=PackedStringArray("HEAD", "CAMERA") instance=ExtResource("6_qi28u")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 7.2, 0, 0.878)
-collision_mask = 3
-floor_stop_on_slope = false
-jump_velocity = 7.3
-HEAD = NodePath("Head2")
-CAMERA = NodePath("Head2/CharCam")
-controls = {
-&"BACKWARD": "cs_backward",
-&"CROUCH": "crouch",
-&"FORWARD": "cs_forward",
-&"JUMP": "ui_accept",
-&"LEFT": "cs_left",
-&"PAUSE": "ui_cancel",
-&"RIGHT": "cs_right",
-&"SPRINT": "sprint"
-}
-in_air_momentum = false
-continuous_jumping = false
-
-[node name="Head2" type="Node3D" parent="GameChar/Character" unique_id=1460121955]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="CharCam" type="Camera3D" parent="GameChar/Character/Head2" unique_id=964126194]
-attributes = SubResource("CameraAttributesPractical_2o06e")
-current = true
-
-[node name="RightHolder" type="Marker3D" parent="GameChar/Character/Head2" unique_id=1587232219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -1.5)
-
-[node name="RightMesh" type="MeshInstance3D" parent="GameChar/Character/Head2/RightHolder" unique_id=1577811772]
-mesh = SubResource("BoxMesh_mmu57")
-
-[node name="LeftHolder" type="Marker3D" parent="GameChar/Character/Head2" unique_id=613514235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -1.5)
-
-[node name="LeftMesh" type="MeshInstance3D" parent="GameChar/Character/Head2/LeftHolder" unique_id=500924740]
-mesh = SubResource("BoxMesh_jar1g")
-
-[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=101410720]
-transform = Transform3D(0.869129, 0.279233, 0.40822, -0.286433, 0.957052, -0.0448133, -0.403201, -0.0779791, 0.911783, 0.380149, 0.800158, -10.573807)
+[node name="RingPost" type="StaticBody3D" parent="CourtEssential" unique_id=1995179239]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 0.999999, -8.469994, 3.9056425, 0)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=2013526081]
-shape = SubResource("BoxShape3D_p2b5u")
-debug_color = Color(0.465547, 0.587016, 0.217777, 0.42)
+[node name="RingTarget" type="Marker3D" parent="CourtEssential/RingPost" unique_id=1334359809]
+transform = Transform3D(0.99999887, 0, 0, 0, 1, 0, 0, 0, 0.99999887, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=935384474]
-mesh = SubResource("BoxMesh_u06aa")
-surface_material_override/0 = SubResource("ShaderMaterial_se6wv")
+[node name="Ring" type="MeshInstance3D" parent="CourtEssential/RingPost" unique_id=627034732]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+mesh = SubResource("TorusMesh_2x2u2")
+skeleton = NodePath("../../MasterPost")
 
-[node name="StaticBody3D5" type="StaticBody3D" parent="." unique_id=1020374798]
-transform = Transform3D(0.93808746, 0, -0.34639812, 0, 1, 0, 0.34639812, 0, 0.93808746, 16.11135, 0, -12.968452)
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=22753082]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_2x2u2")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=949645461]
+transform = Transform3D(0.99999946, 0, 0, 0, 1, 0, 0, 0, 0.99999946, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_2o06e")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=446921170]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_35tw5")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=686448947]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_mmu57")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=238005164]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_jrh53")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=1034345514]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_g4x8v")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=299359175]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_tr1bv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=928800751]
+transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ltbnm")
+
+[node name="MasterPost" type="StaticBody3D" parent="CourtEssential" unique_id=538558187]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 0.999999, -10, 2, 0)
+physics_material_override = SubResource("PhysicsMaterial_35tw5")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D5" unique_id=385630963]
-transform = Transform3D(1, 1.1175871e-08, 2.9802322e-08, 7.450581e-09, 1, -7.450581e-09, 0, 7.450581e-09, 1, 0, 0, 0)
-shape = SubResource("BoxShape3D_mubyh")
-debug_color = Color(0.465547, 0.587016, 0.217777, 0.42)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CourtEssential/MasterPost" unique_id=241491126]
+shape = SubResource("BoxShape3D_ubrtp")
+debug_color = Color(0.557806, 0.549669, 0.822175, 0.741176)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D5/CollisionShape3D" unique_id=163078240]
-transform = Transform3D(0.99999994, 1.1175871e-08, -2.9802322e-08, -3.7252903e-09, 0.9999999, 1.4901161e-08, 0, 0, 0.9999999, 0, 0, 0)
-mesh = SubResource("BoxMesh_w2k1p")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("ShaderMaterial_jwwpy")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CourtEssential/MasterPost" unique_id=2495444]
+mesh = SubResource("CapsuleMesh_08cdy")
+surface_material_override/0 = SubResource("ShaderMaterial_m1gj3")
 
-[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=451355683]
-transform = Transform3D(0.598472, -0.795653, 0.0936327, 0.78609, 0.605752, 0.122986, -0.154573, 7.54808e-10, 0.987981, -5.9644623, -1.39871, 11.622112)
-metadata/_edit_group_ = true
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CourtEssential/MasterPost" unique_id=1369247056]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0.54271793, 1.9194019, 0)
+shape = SubResource("BoxShape3D_2o06e")
+debug_color = Color(0.6311643, 0.52579856, 0.17779669, 0.41960785)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=32369835]
-shape = SubResource("BoxShape3D_p2b5u")
-debug_color = Color(0.465547, 0.587016, 0.217777, 0.42)
+[node name="Panel" type="MeshInstance3D" parent="CourtEssential/MasterPost" unique_id=1613927476]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.54271793, 1.9194019, 0)
+mesh = SubResource("BoxMesh_2x2u2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D4" unique_id=416589329]
-mesh = SubResource("BoxMesh_u06aa")
-surface_material_override/0 = SubResource("ShaderMaterial_se6wv")
+[node name="BasketPupet" parent="CourtEssential" unique_id=1676159570 instance=ExtResource("4_mubyh")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=953774320]
-metadata/_edit_lock_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=513244147]
-mesh = SubResource("PlaneMesh_jgyd5")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("ShaderMaterial_k11jl")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=655303012]
-shape = SubResource("WorldBoundaryShape3D_u06aa")
-
-[node name="UpperScoreArea" type="Area3D" parent="." unique_id=1019695511]
+[node name="UpperScoreArea" type="Area3D" parent="CourtEssential" unique_id=1019695511]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -8.47, 4.3, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperScoreArea" unique_id=894440629]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CourtEssential/UpperScoreArea" unique_id=894440629]
 shape = SubResource("CylinderShape3D_umaam")
 debug_color = Color(0.492239, 0.5798597, 0.25362757, 1)
 
-[node name="LowerScoreArea" type="Area3D" parent="." unique_id=831277267 node_paths=PackedStringArray("top_detector", "ball")]
+[node name="LowerScoreArea" type="Area3D" parent="CourtEssential" unique_id=831277267 node_paths=PackedStringArray("top_detector", "ball")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -8.47, 3.5, 0)
 script = ExtResource("7_35tw5")
 top_detector = NodePath("../UpperScoreArea")
 ball = NodePath("../BasketPupet")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LowerScoreArea" unique_id=1433917662]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CourtEssential/LowerScoreArea" unique_id=1433917662]
 shape = SubResource("CylinderShape3D_sitsu")
 debug_color = Color(0.492239, 0.5798597, 0.25362757, 1)
 
-[node name="RingPost" type="StaticBody3D" parent="." unique_id=1995179239]
-transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 0.999999, -8.469994, 3.9056425, 0)
+[node name="EnviromentStatic" type="Node3D" parent="." unique_id=1919215458]
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="EnviromentStatic" unique_id=101410720]
+transform = Transform3D(0.869129, 0.279233, 0.40822, -0.286433, 0.957052, -0.0448133, -0.403201, -0.0779791, 0.911783, 0.380149, 0.800158, -10.573807)
 metadata/_edit_group_ = true
 
-[node name="RingTarget" type="Marker3D" parent="RingPost" unique_id=1334359809]
-transform = Transform3D(0.99999887, 0, 0, 0, 1, 0, 0, 0, 0.99999887, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnviromentStatic/StaticBody3D3" unique_id=2013526081]
+shape = SubResource("BoxShape3D_p2b5u")
+debug_color = Color(0.465547, 0.587016, 0.217777, 0.42)
 
-[node name="Ring" type="MeshInstance3D" parent="RingPost" unique_id=627034732]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-mesh = SubResource("TorusMesh_2x2u2")
-skeleton = NodePath("../../MasterPost")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnviromentStatic/StaticBody3D3" unique_id=935384474]
+mesh = SubResource("BoxMesh_u06aa")
+surface_material_override/0 = SubResource("ShaderMaterial_se6wv")
 
-[node name="CollisionShape3D8" type="CollisionShape3D" parent="RingPost" unique_id=22753082]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_2x2u2")
-
-[node name="CollisionShape3D7" type="CollisionShape3D" parent="RingPost" unique_id=949645461]
-transform = Transform3D(0.99999946, 0, 0, 0, 1, 0, 0, 0, 0.99999946, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_2o06e")
-
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="RingPost" unique_id=446921170]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_35tw5")
-
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="RingPost" unique_id=686448947]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_mmu57")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="RingPost" unique_id=238005164]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_jrh53")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="RingPost" unique_id=1034345514]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_g4x8v")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="RingPost" unique_id=299359175]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_tr1bv")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RingPost" unique_id=928800751]
-transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_ltbnm")
-
-[node name="MasterPost" type="StaticBody3D" parent="." unique_id=538558187]
-transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 0.999999, -10, 2, 0)
-physics_material_override = SubResource("PhysicsMaterial_35tw5")
+[node name="StaticBody3D5" type="StaticBody3D" parent="EnviromentStatic" unique_id=1020374798]
+transform = Transform3D(0.93808746, 0, -0.34639812, 0, 1, 0, 0.34639812, 0, 0.93808746, 16.11135, 0, -12.968452)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MasterPost" unique_id=241491126]
-shape = SubResource("BoxShape3D_ubrtp")
-debug_color = Color(0.557806, 0.549669, 0.822175, 0.741176)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnviromentStatic/StaticBody3D5" unique_id=385630963]
+transform = Transform3D(1, 1.1175871e-08, 2.9802322e-08, 7.450581e-09, 1, -7.450581e-09, 0, 7.450581e-09, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_mubyh")
+debug_color = Color(0.465547, 0.587016, 0.217777, 0.42)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MasterPost" unique_id=2495444]
-mesh = SubResource("CapsuleMesh_08cdy")
-surface_material_override/0 = SubResource("ShaderMaterial_m1gj3")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnviromentStatic/StaticBody3D5/CollisionShape3D" unique_id=163078240]
+transform = Transform3D(0.99999994, 1.1175871e-08, -2.9802322e-08, -3.7252903e-09, 0.9999999, 1.4901161e-08, 0, 0, 0.9999999, 0, 0, 0)
+mesh = SubResource("BoxMesh_w2k1p")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("ShaderMaterial_jwwpy")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="MasterPost" unique_id=1369247056]
-transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0.54271793, 1.9194019, 0)
-shape = SubResource("BoxShape3D_2o06e")
-debug_color = Color(0.6311643, 0.52579856, 0.17779669, 0.41960785)
+[node name="StaticBody3D4" type="StaticBody3D" parent="EnviromentStatic" unique_id=451355683]
+transform = Transform3D(0.598472, -0.795653, 0.0936327, 0.78609, 0.605752, 0.122986, -0.154573, 7.54808e-10, 0.987981, -5.9644623, -1.39871, 11.622112)
+metadata/_edit_group_ = true
 
-[node name="Panel" type="MeshInstance3D" parent="MasterPost" unique_id=1613927476]
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.54271793, 1.9194019, 0)
-mesh = SubResource("BoxMesh_2x2u2")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnviromentStatic/StaticBody3D4" unique_id=32369835]
+shape = SubResource("BoxShape3D_p2b5u")
+debug_color = Color(0.465547, 0.587016, 0.217777, 0.42)
 
-[node name="Bot" type="CharacterBody3D" parent="." unique_id=731084026 node_paths=PackedStringArray("ball", "target_score", "holder", "char_controlable") groups=["bot"]]
-process_mode = 4
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnviromentStatic/StaticBody3D4" unique_id=416589329]
+mesh = SubResource("BoxMesh_u06aa")
+surface_material_override/0 = SubResource("ShaderMaterial_se6wv")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="EnviromentStatic" unique_id=953774320]
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnviromentStatic/StaticBody3D" unique_id=513244147]
+mesh = SubResource("PlaneMesh_jgyd5")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_k11jl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnviromentStatic/StaticBody3D" unique_id=655303012]
+shape = SubResource("WorldBoundaryShape3D_u06aa")
+
+[node name="Cameras" type="Node3D" parent="." unique_id=1008974879]
+
+[node name="Camera3D3" type="Camera3D" parent="Cameras" unique_id=1215553995]
+transform = Transform3D(-0.9550201, 0.23604728, -0.17949446, 0, 0.60529387, 0.7960021, 0.29654104, 0.760198, -0.5780678, -0.70066, 3.02419, -1.29052)
+
+[node name="Camera3D4" type="Camera3D" parent="Cameras" unique_id=860827115]
+transform = Transform3D(0.5059979, 0.55677974, -0.6587583, 0, 0.76374704, 0.64551574, 0.8625348, -0.32662955, 0.38645434, 4.61545, 3.17431, 10.377)
+
+[node name="Camera3D5" type="Camera3D" parent="Cameras" unique_id=251952938]
+transform = Transform3D(0.0279643, -0.6617643, 0.7491902, 0, 0.74948335, 0.6620232, -0.999609, -0.018513015, 0.020958774, 9.74757, 3.23586, 9.04518)
+
+[node name="Camera3D" type="Camera3D" parent="Cameras" unique_id=1757123672]
+transform = Transform3D(0.8231088, 0.30682993, -0.47785714, 0, 0.8414699, 0.54030406, 0.5678839, -0.44472897, 0.6926212, 5.82635, 1.42641, 8.78187)
+
+[node name="Agents" type="Node3D" parent="." unique_id=1122541726]
+
+[node name="GameChar" parent="Agents" unique_id=1781251381 node_paths=PackedStringArray("basket_pupet") instance=ExtResource("3_game_char")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.817685, 0)
+basket_pupet = NodePath("../../CourtEssential/BasketPupet")
+
+[node name="Bot" parent="Agents" unique_id=731084026 node_paths=PackedStringArray("ball", "target_score") instance=ExtResource("8_bot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -4)
-script = ExtResource("8_bot")
-ball = NodePath("../BasketPupet")
-target_score = NodePath("../RingPost/RingTarget")
-holder = NodePath("BotHolder")
-char_controlable = NodePath("CharControlable")
-move_speed = 0.0
-
-[node name="UAL1_Standard" parent="Bot" unique_id=283210723 instance=ExtResource("9_umaam")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9000001, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bot" unique_id=1677756985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_bot")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bot" unique_id=1077905424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023877382, 0.90000033, -0.0154185295)
-mesh = SubResource("CapsuleMesh_bot")
-surface_material_override/0 = SubResource("StandardMaterial3D_bot")
-
-[node name="Head" type="MeshInstance3D" parent="Bot" unique_id=967678330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
-mesh = SubResource("BoxMesh_bot")
-surface_material_override/0 = SubResource("StandardMaterial3D_bot")
-
-[node name="BotHolder" type="Marker3D" parent="Bot" unique_id=351848267]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -1.05)
-
-[node name="CharControlable" type="Node3D" parent="Bot" unique_id=2094718365 node_paths=PackedStringArray("body", "ball", "holder", "aim_ref", "actor")]
-script = ExtResource("10_cc3ql")
-body = NodePath("..")
-ball = NodePath("../../BasketPupet")
-holder = NodePath("../BotHolder")
-aim_ref = NodePath("..")
-actor = NodePath("..")
-side = &"bot"
-
-[node name="BallSpawn" type="Marker3D" parent="." unique_id=1817240038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.06, 0.84, 2.64)
+ball = NodePath("../../CourtEssential/BasketPupet")
+target_score = NodePath("../../CourtEssential/RingPost/RingTarget")

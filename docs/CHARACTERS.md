@@ -6,9 +6,15 @@ Este documento es para cuando se retome el arte, después del 9 nov.
 ## Estado del sistema
 
 - 4 personajes. El jugador elige uno, la PC elige otro (estilo juego de pelea).
-- `player.tscn` = cascarón (input o AI, agarrar/tirar). No sabe qué personaje es.
-- El cuerpo (`character_*.tscn`) se engancha como hijo. Cómo, a definir.
-- Física (colisión, masa, velocidades) vive en el **character**, no en el cascarón.
+- Los actores del jugador, el bot y el multiplayer futuro comparten estructura:
+  raíz `Node3D` → `Body` (`CharacterBody3D`) → `BaseChar`, con
+  `CharControlable` como hijo de la raíz. Solo cambia el controlador.
+- `BaseChar` es la escena reemplazable al elegir personaje. Cada variante
+  conserva `Head/CharCam`, los holders y los meshes de manos actuales; su
+  modelo, `AnimationPlayer`/`AnimationTree` y animaciones viven dentro de esa
+  escena.
+- La física y la colisión viven en `Body`; agarrar, tirar, robar e identidad
+  pasan por `CharControlable`. Ningún controlador depende del personaje elegido.
 
 ## Referencias
 

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cwxt0iuq7un8l"]
+
+[ext_resource type="Script" uid="uid://ddvg3capaf0lg" path="res://general/player/fpc.gd" id="1_wx6d1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fpc"]
+
+[node name="FirstPersonController" type="CharacterBody3D" unique_id=678926832]
+floor_max_angle = 0.523599
+script = ExtResource("1_wx6d1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1724863059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fpc")

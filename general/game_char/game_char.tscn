@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cl7qlibeexmw2"]
+
+[ext_resource type="Script" uid="uid://c2g6hf3jm1vyq" path="res://general/game_char/game_char.gd" id="1_game_char"]
+[ext_resource type="PackedScene" uid="uid://cwxt0iuq7un8l" path="res://general/player/fpc.tscn" id="2_fpc"]
+[ext_resource type="PackedScene" uid="uid://hobagag3w2cg" path="res://characters/base/base_char.tscn" id="3_base_char"]
+[ext_resource type="Script" uid="uid://b6ioglvuw2frg" path="res://general/char_controlable/char_controlable.gd" id="4_controlable"]
+
+[node name="GameChar" type="Node3D" unique_id=1359301325]
+script = ExtResource("1_game_char")
+
+[node name="CharControlable" type="Node3D" parent="." unique_id=340704014 node_paths=PackedStringArray("body", "holder", "aim_ref", "actor", "steal_hand")]
+script = ExtResource("4_controlable")
+body = NodePath("../Body")
+holder = NodePath("../Body/BaseChar/Head/LeftHolder")
+aim_ref = NodePath("../Body/BaseChar/Head")
+actor = NodePath("..")
+steal_hand = NodePath("../Body/BaseChar/Head/RightHolder")
+
+[node name="Body" parent="." unique_id=1093250210 node_paths=PackedStringArray("head", "camera") instance=ExtResource("2_fpc")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 7.2, 0, 0.878)
+collision_mask = 3
+floor_stop_on_slope = false
+jump_velocity = 7.3
+head = NodePath("BaseChar/Head")
+camera = NodePath("BaseChar/Head/CharCam")
+
+[node name="BaseChar" parent="Body" unique_id=1084118510 instance=ExtResource("3_base_char")]

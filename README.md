@@ -6,6 +6,14 @@ Basketball arcade para itch.io — solo vs bot, partidas de 2 minutos.
 - **Jam objetivo:** AGDG Demo Day 71 (6–9 nov 2026)
 - **Estado:** MVP en desarrollo (ver `BASKET_PLAN.md`, histórico; el plan vivo vive en el vault de Obsidian)
 
+## Documentación
+
+- `docs/BASKET_MULTI.md`: visión del juego, mundo, escenarios, dirección audiovisual,
+  rendering y backlog de sistemas diegéticos.
+- `STYLEGUIDE.md`: paleta, materiales y reglas visuales concretas.
+- `docs/RULES.md` / `docs/CHARACTERS.md`: reglas de juego y diseño de personajes.
+- `NEXT_TASKS.md`: tareas concretas, pendientes y sospechas técnicas de sesión.
+
 ## Estructura
 
 Referencia rápida por carpetas — el árbol real manda.

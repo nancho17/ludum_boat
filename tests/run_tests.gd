@@ -16,6 +16,9 @@ const LAB_SCENE := preload("res://tests/test_lab.tscn")
 ## Catálogo de la tubería: se van agregando los casos acá.
 const CASES: Array = [
 	preload("res://tests/cases/smoke_lab.gd"),
+	preload("res://tests/cases/actor_contract.gd"),
+	preload("res://tests/cases/steal.gd"),
+	preload("res://tests/cases/trail.gd"),
 ]
 
 ## Tope duro de frames por caso, aunque el caso pida más.

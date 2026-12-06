@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://bvv6daptke4sp" path="res://addons/GPUTrail/GPUTrail3D.gd" id="8_c2qti"]
 [ext_resource type="Texture2D" uid="uid://c0unl8gecdlj8" path="res://trailprarticles/T_VFX_N41.PNG" id="9_ye36m"]
 [ext_resource type="Texture2D" uid="uid://crk6pkb7e5rwc" path="res://addons/GPUTrail/defaults/texture.tres" id="10_fqbrn"]
-[ext_resource type="Script" path="res://general/basket_ball/ball_trail.gd" id="11_trail"]
+[ext_resource type="Script" uid="uid://sob0jm1x0wn5" path="res://general/basket_ball/ball_trail.gd" id="11_trail"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_m1gj3"]
 friction = 0.81
@@ -264,6 +264,10 @@ follow_force = 500.0
 max_follow_force = 80.0
 metadata/_edit_group_ = true
 
+[node name="BallTrailController" type="Node3D" parent="." unique_id=312980001 node_paths=PackedStringArray("trail")]
+script = ExtResource("11_trail")
+trail = NodePath("../BallPlayerTrail")
+
 [node name="BallSt2" type="Marker3D" parent="." unique_id=36708322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016239405, 0, 0)
 
@@ -278,6 +282,7 @@ shape = SubResource("SphereShape3D_m1gj3")
 mesh = SubResource("SphereMesh_m1gj3")
 
 [node name="FireOnFireParticle" type="GPUParticles3D" parent="MeshInstance3D" unique_id=472866888]
+visible = false
 amount = 256
 amount_ratio = 0.6246
 lifetime = 0.12
@@ -291,7 +296,6 @@ transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0, 0)
 amount = 100
 lifetime = 100.0
 explosiveness = 1.0
-fixed_fps = 0
 visibility_aabb = AABB(-4.03711, -17.1062, -4, 8, 34.9077, 8)
 process_material = SubResource("ShaderMaterial_prmn2")
 draw_pass_1 = SubResource("QuadMesh_xh4qu")
@@ -326,6 +330,7 @@ _defaults_have_been_set = true
 
 [node name="BallFire" type="GPUParticles3D" parent="." unique_id=240066786]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+visible = false
 amount = 30
 lifetime = 30.0
 explosiveness = 1.0
@@ -346,6 +351,7 @@ _defaults_have_been_set = true
 
 [node name="BallSmoke" type="GPUParticles3D" parent="." unique_id=791769615]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+visible = false
 amount = 30
 lifetime = 30.0
 explosiveness = 1.0
@@ -363,9 +369,5 @@ _defaults_have_been_set = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2143073811]
 libraries/ = SubResource("AnimationLibrary_cy1ih")
 
-[node name="BallTrailController" type="Node3D" parent="." node_paths=PackedStringArray("trail")]
-script = ExtResource("11_trail")
-trail = NodePath("../BallPlayerTrail")
-
-[connection signal="launched" from="." to="BallTrailController" method="_on_launched"]
 [connection signal="grabbed" from="." to="BallTrailController" method="_on_grabbed"]
+[connection signal="launched" from="." to="BallTrailController" method="_on_launched"]

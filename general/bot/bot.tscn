@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://drdq25mb37rcp"]
+
+[ext_resource type="Script" uid="uid://cwupy8xl2psal" path="res://general/bot/bot.gd" id="1_bot"]
+[ext_resource type="PackedScene" uid="uid://hobagag3w2cg" path="res://characters/base/base_char.tscn" id="2_base_char"]
+[ext_resource type="Script" uid="uid://b6ioglvuw2frg" path="res://general/char_controlable/char_controlable.gd" id="3_controlable"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bot"]
+radius = 0.4
+height = 1.8
+
+[node name="Bot" type="Node3D" unique_id=625855992 groups=["bot"]]
+script = ExtResource("1_bot")
+
+[node name="CharControlable" type="Node3D" parent="." unique_id=1730445022 node_paths=PackedStringArray("body", "holder", "aim_ref", "actor", "steal_hand")]
+script = ExtResource("3_controlable")
+body = NodePath("../Body")
+holder = NodePath("../Body/BaseChar/Head/LeftHolder")
+aim_ref = NodePath("../Body/BaseChar/Head")
+actor = NodePath("..")
+side = &"bot"
+steal_hand = NodePath("../Body/BaseChar/Head/RightHolder")
+
+[node name="Body" type="CharacterBody3D" parent="." unique_id=149822317]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_bot")
+
+[node name="BaseChar" parent="Body" unique_id=1929174762 instance=ExtResource("2_base_char")]

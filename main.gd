@@ -4,7 +4,7 @@ extends Node
 
 const menu_scene: PackedScene = preload("res://main_menu/main_menu.tscn")
 const play_scene: PackedScene = preload("res://play_scenarios/court_01/court_01.tscn")
-const summary_scene: PackedScene = preload("res://summary/summary_view.tscn")
+const summary_scene: PackedScene = preload("res://general/summary/summary_view.tscn")
 
 var root : Node = null
 var current_screen : BaseView.screens = BaseView.screens.menu

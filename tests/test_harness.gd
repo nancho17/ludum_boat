@@ -127,6 +127,68 @@ func give_ball(actor: Node) -> void:
 		fail("give_ball: grab_ball() rechazó (¿pelota ligada a otro?)")
 
 
+## true si el actor tiene la pelota en su holder.
+func holds_ball(actor: Node) -> bool:
+	var cc := _char_controlable_of(actor)
+	if cc == null:
+		fail("holds_ball: actor sin CharControlable (%s)" % str(actor))
+		return false
+	return cc.has_ball()
+
+
+## Tira la pelota desde un actor hacia un punto (si la tiene).
+func shoot(actor: Node, target: Vector3, speed: float = 8.0) -> void:
+	var cc := _char_controlable_of(actor)
+	if cc == null:
+		fail("shoot: actor sin CharControlable (%s)" % str(actor))
+		return
+	cc.shoot_to(target, speed)
+
+
+## El GPUTrail3D que controla la pelota (el que referencia su controller).
+func trail_of(ball_node: Node) -> GPUTrail3D:
+	if ball_node == null:
+		return null
+	for child in ball_node.get_children():
+		for p: Dictionary in child.get_property_list():
+			if p["name"] == "trail":
+				var t: Variant = child.get("trail")
+				if t is GPUTrail3D:
+					return t
+	return null
+
+
+## Posición del body de un actor (para colocar cosas relativas a él).
+func pos_of(actor: Node) -> Vector3:
+	var target := _body_of(actor)
+	if target == null:
+		fail("pos_of: actor sin body (%s)" % str(actor))
+		return Vector3.ZERO
+	return target.global_position
+
+
+## Orienta un actor hacia otro (plano horizontal): rota el body y también el
+## nodo de puntería (aim_ref), que es el que define tiros y barridos de robo.
+## Ojo: el FPC redirige la rotación del body a la cabeza en _ready, así que
+## mirar con el body solo no alcanza.
+func face(actor: Node, target: Node) -> void:
+	var body_node := _body_of(actor)
+	if body_node == null:
+		fail("face: actor sin body (%s)" % str(actor))
+		return
+	var to := pos_of(target)
+	to.y = body_node.global_position.y
+	if body_node.global_position.distance_to(to) >= 0.01:
+		body_node.look_at(to, Vector3.UP)
+	var cc := _char_controlable_of(actor)
+	var aim: Node3D = cc.aim_ref if cc != null else null
+	if aim != null:
+		var aim_to := pos_of(target)
+		aim_to.y = aim.global_position.y
+		if aim.global_position.distance_to(aim_to) >= 0.01:
+			aim.look_at(aim_to, Vector3.UP)
+
+
 # --- física (única vía de avance) --------------------------------------
 
 ## Avanza la física N ticks, contando contra el presupuesto del caso.
@@ -252,7 +314,7 @@ func _char_controlable_of(actor: Node) -> CharControlable:
 
 
 ## El body que se mueve/teletransporta: el propio, su property `body`
-## (CharControlable), su property `character` (game_char) o sí mismo.
+## (contrato común de actores) o sí mismo.
 func _body_of(actor: Node) -> Node3D:
 	if actor == null:
 		return null
@@ -261,9 +323,6 @@ func _body_of(actor: Node) -> Node3D:
 	var body: Variant = _prop(actor, "body")
 	if body is Node3D:
 		return body
-	var character: Variant = _prop(actor, "character")
-	if character is Node3D:
-		return character
 	if actor is Node3D:
 		return actor
 	return null

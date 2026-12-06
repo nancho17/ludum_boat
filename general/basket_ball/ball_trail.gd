@@ -7,14 +7,14 @@ extends Node3D
 @export var trail: GPUTrail3D ## BallPlayerTrail
 
 func _ready() -> void:
-	trail.visible = false
+	trail.emitting = false
 
 func _on_launched(shooter: Node) -> void:
 	trail.color_ramp = _make_ramp(TeamColors.color_for(shooter))
-	trail.visible = true
+	trail.emitting = true
 
 func _on_grabbed() -> void:
-	trail.visible = false
+	trail.emitting = false
 
 ## Gradiente del color del equipo que se desvanece a lo largo del trail.
 func _make_ramp(color: Color) -> GradientTexture1D:

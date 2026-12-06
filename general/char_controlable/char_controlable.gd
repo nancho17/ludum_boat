@@ -7,6 +7,7 @@ class_name CharControlable
 ## Contrato del controlador:
 ##   movimiento -> move_towards(), move_dir(), stop()
 ##   pelota     -> grab_ball(), release_ball(), shoot_to()
+##   robo       -> try_steal()
 ##   estado     -> has_ball(), ball_is_free(), ball_held_by_other()
 ##
 ## Identidad: `actor` es el nodo raíz del personaje (lleva sus grupos, p.ej.
@@ -20,6 +21,7 @@ signal charged(force: float)
 signal shot(target: Vector3, speed: float)
 signal ball_grabbed
 signal ball_released
+signal steal_started(direction: Vector3)
 
 @export_group("Refs")
 ## cuerpo que se mueve; necesita la property `velocity` (CharacterBody3D)
@@ -40,6 +42,23 @@ signal ball_released
 @export_group("Reglas")
 ## de quién es el personaje; la cancha decide canasta/limpiar con esto
 @export var side: StringName = &"player"
+
+@export_group("Robo")
+## mano que hace el barrido de robo; si es null se usa holder
+@export var steal_hand: Node3D
+## alcance del barrido en la dirección de la mira (metros)
+@export var steal_reach: float = 1.2
+## radio del área de la mano que detecta la pelota durante el barrido
+@export var steal_radius: float = 0.5
+## duración del barrido (ida y vuelta); también es el cooldown natural
+@export var steal_duration: float = 0.3
+## impulso que saca la pelota del rango del portador al ser robada
+@export var steal_knock: float = 3.0
+
+var stealing: bool = false
+var _steal_area: Area3D = null
+var _steal_rest: Vector3 = Vector3.ZERO
+var _steal_dir: Vector3 = Vector3.ZERO
 
 # --- pelota -----------------------------------------------------------
 
@@ -78,6 +97,83 @@ func shoot_to(target: Vector3, speed: float) -> void:
 	ball.bullet_speed = speed
 	ball.apply_launch_to(holder.global_position, target)
 	shot.emit(target, speed)
+
+# --- robo de pelota ----------------------------------------------------
+
+## Robo: barrido físico de la mano en la dirección dada (default: hacia donde se
+## apunta). La mano arrastra un Area3D: si el barrido toca la pelota, esta sale
+## del rango del portador y la agarra este personaje (transferencia atómica: la
+## pelota nunca queda en dos manos). El barrido gana solo contra la pelota, no
+## contra el portador: robo legal sin falta (docs/RULES.md).
+## Devuelve true si el barrido arrancó (false si ya tiene la pelota o está robando).
+func try_steal(direction: Vector3 = Vector3.ZERO) -> bool:
+	if stealing or ball == null or has_ball():
+		return false
+	var hand: Node3D = steal_hand if steal_hand != null else holder
+	if hand == null:
+		return false
+	var dir := Vector3(direction.x, 0.0, direction.z)
+	if dir.length() < 0.01 and aim_ref != null:
+		dir = aim_ref.global_transform.basis * Vector3.FORWARD
+		dir.y = 0.0
+	if dir.length() < 0.01:
+		return false
+	_steal_dir = dir.normalized()
+	_steal_rest = hand.position
+	stealing = true
+	_ensure_steal_area(hand)
+	_steal_area.monitoring = true
+	steal_started.emit(_steal_dir)
+	var local_dir: Vector3 = hand.get_parent().global_transform.basis.inverse() * _steal_dir
+	var tween := create_tween()
+	tween.tween_property(hand, ^"position", _steal_rest + local_dir * steal_reach, steal_duration * 0.5)
+	tween.tween_property(hand, ^"position", _steal_rest, steal_duration * 0.5)
+	tween.finished.connect(_end_steal)
+	return true
+
+
+func _end_steal() -> void:
+	stealing = false
+	if _steal_area != null:
+		_steal_area.monitoring = false
+
+
+## El barrido gana por polling + body_entered: el área recién activada puede no
+## avisar overlaps preexistentes, y la pelota se mueve rápido.
+func _physics_process(_delta: float) -> void:
+	if not stealing or _steal_area == null:
+		return
+	for body in _steal_area.get_overlapping_bodies():
+		_try_take_ball(body)
+
+
+func _on_steal_body_entered(body: Node3D) -> void:
+	_try_take_ball(body)
+
+
+func _try_take_ball(body: Node3D) -> void:
+	if not stealing or body != ball or has_ball():
+		return
+	if ball.is_linked:
+		# La pelota se va del rango del portador antes de pasar de mano.
+		ball.released()
+		ball.apply_central_impulse(_steal_dir * ball.mass * steal_knock)
+	grab_ball()
+
+
+func _ensure_steal_area(hand: Node3D) -> void:
+	if _steal_area != null:
+		return
+	_steal_area = Area3D.new()
+	_steal_area.name = "StealArea"
+	var shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = steal_radius
+	shape.shape = sphere
+	_steal_area.add_child(shape)
+	_steal_area.body_entered.connect(_on_steal_body_entered)
+	_steal_area.monitoring = false
+	hand.add_child(_steal_area)
 
 # --- movimiento -------------------------------------------------------
 
