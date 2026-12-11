@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://bq8qyxu3o7c8r" path="res://play_scenarios/court_proto_01/score_area.gd" id="7_noalx"]
 [ext_resource type="Shader" uid="uid://b6ec3m48rel2e" path="res://play_scenarios/ice_baby_03/icetest/DepthIce_v2.gdshader" id="7_tkrf1"]
 [ext_resource type="Texture2D" uid="uid://bc8lhhg7o3jmp" path="res://play_scenarios/ice_baby_03/icetest/Ice002_1K-JPG/Ice002_1K-JPG_Color.jpg" id="8_2gfyn"]
-[ext_resource type="PackedScene" path="res://general/bot/bot.tscn" id="8_x2m5m"]
+[ext_resource type="PackedScene" uid="uid://drdq25mb37rcp" path="res://general/bot/bot.tscn" id="8_x2m5m"]
 [ext_resource type="Texture2D" uid="uid://djvdk3d4t8x5g" path="res://play_scenarios/ice_baby_03/icetest/Ice002_1K-JPG/Ice002_1K-JPG_NormalGL.jpg" id="9_s5eo2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_plastic"]

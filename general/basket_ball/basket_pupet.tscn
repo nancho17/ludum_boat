@@ -104,9 +104,6 @@ albedo_color = Color(4, 1.24, 0.6, 1)
 albedo_texture = SubResource("GradientTexture2D_uc31f")
 disable_receive_shadows = true
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_oj7p1"]
 material = SubResource("StandardMaterial3D_3j1jj")
@@ -114,6 +111,7 @@ size = Vector2(0.1, 0.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_prmn2"]
 shader = ExtResource("4_f4lxk")
+shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_jhh3o"]
 interpolation_mode = 2
@@ -146,6 +144,7 @@ material = SubResource("ShaderMaterial_o6p2r")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_en4it"]
 shader = ExtResource("4_f4lxk")
+shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_x8y0d"]
 offsets = PackedFloat32Array(0.152256, 1)
@@ -177,6 +176,7 @@ material = SubResource("ShaderMaterial_qpjo4")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ppiot"]
 shader = ExtResource("4_f4lxk")
+shader_parameter/emitting = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dllrh"]
 resource_local_to_scene = true
@@ -194,6 +194,7 @@ material = SubResource("ShaderMaterial_dllrh")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ca4cu"]
 shader = ExtResource("4_f4lxk")
+shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_fdy0o"]
 colors = PackedColorArray(82.1608, 1, 1, 0.0784314, 1, 1, 1, 0.0784314)

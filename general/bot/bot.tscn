@@ -22,7 +22,7 @@ steal_hand = NodePath("../Body/BaseChar/Head/RightHolder")
 
 [node name="Body" type="CharacterBody3D" parent="." unique_id=149822317]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=540416541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_bot")
 

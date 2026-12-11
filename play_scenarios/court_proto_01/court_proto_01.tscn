@@ -15,6 +15,24 @@
 inner_radius = 0.7
 outer_radius = 0.8
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring_psrf"]
+render_priority = 0
+shader = ExtResource("9_psrf")
+shader_parameter/panel_color = Color(0.5451, 0.5529, 0.5608, 1)
+shader_parameter/panel_color_two = Color(0.478, 0.486, 0.498, 1)
+shader_parameter/detail_scale = 4.0
+shader_parameter/detail_strength = 0.04
+shader_parameter/roughness_min = 0.5
+shader_parameter/roughness_max = 0.6
+shader_parameter/metallic_value = 0.6
+shader_parameter/fresnel_low = 0.05
+shader_parameter/fresnel_mid = 0.35
+shader_parameter/fresnel_high = 0.8
+shader_parameter/fresnel_power = 2.0
+shader_parameter/edge_roughness_tighten = 0.3
+shader_parameter/rim_strength = 0.2
+shader_parameter/rim_tint = 0.35
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2x2u2"]
 points = PackedVector3Array(0.3301587, 0.03887149, 0.76186246, 0.45710307, -0.011894819, 0.48253965, 0.45710307, 0.013482121, 0.48253965, 0, -0.037284188, 0.6856894, 0.5079067, -0.062673554, 0.6349504, 0, 0.064260855, 0.71105886, 0.634851, 0.064260855, 0.5079738, 0, -0.037284188, 0.81269836, 0.634851, -0.062673554, 0.48253965, 0.1778772, 0.064260855, 0.7872642, 0.1778772, -0.062673554, 0.7872642, 0, -0.062673554, 0.71105886, 0.5079067, 0.064260855, 0.48253965, 0.48244023, -0.062673554, 0.48253965, 0.5079067, -0.037284188, 0.6602876, 0, 0.03887149, 0.81269836, 0.25401795, -0.037284188, 0.7872642, 0.5079067, 0.064260855, 0.6349504, 0, 0.03887149, 0.6856894, 0.6603174, -0.037284188, 0.5079738, 0.15241078, 0.013482121, 0.81269836, 0.53330845, 0.03887149, 0.6349504, 0.634851, 0.064260855, 0.48253965, 0.43163663, -0.037284188, 0.71105886, 0, -0.062673554, 0.7872642, 0, 0.064260855, 0.7872642, 0.15241078, -0.037284188, 0.81269836, 0.27941975, -0.062673554, 0.76186246, 0.6603174, 0.013482121, 0.5079738, 0.27941975, 0.064260855, 0.76186246, 0.43163663, 0.013482121, 0.71105886, 0.3301587, -0.037284188, 0.76186246)
 
@@ -78,6 +96,24 @@ size = Vector3(0.1, 3, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2x2u2"]
 size = Vector3(0.1, 3, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_panel_psrf"]
+render_priority = 0
+shader = ExtResource("9_psrf")
+shader_parameter/panel_color = Color(0.9137, 0.902, 0.8745, 1)
+shader_parameter/panel_color_two = Color(0.7882, 0.7765, 0.7451, 1)
+shader_parameter/detail_scale = 4.0
+shader_parameter/detail_strength = 0.06
+shader_parameter/roughness_min = 0.6
+shader_parameter/roughness_max = 0.7
+shader_parameter/metallic_value = 0.0
+shader_parameter/fresnel_low = 0.0
+shader_parameter/fresnel_mid = 0.35
+shader_parameter/fresnel_high = 0.75
+shader_parameter/fresnel_power = 2.0
+shader_parameter/edge_roughness_tighten = 0.35
+shader_parameter/rim_strength = 0.15
+shader_parameter/rim_tint = 0.3
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_umaam"]
 height = 0.5
@@ -173,42 +209,6 @@ shader_parameter/in_dashed_scale_x = 0.3
 shader_parameter/in_dashed_scale_y = 0.3
 shader_parameter/in_dashed_count_x = 6.0
 shader_parameter/in_dashed_count_y = 6.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_panel_psrf"]
-render_priority = 0
-shader = ExtResource("9_psrf")
-shader_parameter/panel_color = Color(0.9137, 0.902, 0.8745, 1)
-shader_parameter/panel_color_two = Color(0.7882, 0.7765, 0.7451, 1)
-shader_parameter/detail_scale = 4.0
-shader_parameter/detail_strength = 0.06
-shader_parameter/roughness_min = 0.6
-shader_parameter/roughness_max = 0.7
-shader_parameter/metallic_value = 0.0
-shader_parameter/fresnel_low = 0.0
-shader_parameter/fresnel_mid = 0.35
-shader_parameter/fresnel_high = 0.75
-shader_parameter/fresnel_power = 2.0
-shader_parameter/edge_roughness_tighten = 0.35
-shader_parameter/rim_strength = 0.15
-shader_parameter/rim_tint = 0.3
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring_psrf"]
-render_priority = 0
-shader = ExtResource("9_psrf")
-shader_parameter/panel_color = Color(0.5451, 0.5529, 0.5608, 1)
-shader_parameter/panel_color_two = Color(0.478, 0.486, 0.498, 1)
-shader_parameter/detail_scale = 4.0
-shader_parameter/detail_strength = 0.04
-shader_parameter/roughness_min = 0.5
-shader_parameter/roughness_max = 0.6
-shader_parameter/metallic_value = 0.6
-shader_parameter/fresnel_low = 0.05
-shader_parameter/fresnel_mid = 0.35
-shader_parameter/fresnel_high = 0.8
-shader_parameter/fresnel_power = 2.0
-shader_parameter/edge_roughness_tighten = 0.3
-shader_parameter/rim_strength = 0.2
-shader_parameter/rim_tint = 0.35
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_u06aa"]
 
@@ -332,8 +332,8 @@ transform = Transform3D(0.99999887, 0, 0, 0, 1, 0, 0, 0, 0.99999887, 0, 0, 0)
 [node name="Ring" type="MeshInstance3D" parent="CourtEssential/RingPost" unique_id=627034732]
 transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)
 mesh = SubResource("TorusMesh_2x2u2")
-surface_material_override/0 = SubResource("ShaderMaterial_ring_psrf")
 skeleton = NodePath("../../MasterPost")
+surface_material_override/0 = SubResource("ShaderMaterial_ring_psrf")
 
 [node name="CollisionShape3D8" type="CollisionShape3D" parent="CourtEssential/RingPost" unique_id=22753082]
 transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 0, 0)

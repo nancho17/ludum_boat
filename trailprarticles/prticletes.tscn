@@ -11,6 +11,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pnpsn"]
 shader = ExtResource("1_4on5m")
+shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_jhh3o"]
 offsets = PackedFloat32Array(0.443609, 0.706767)
@@ -35,6 +36,7 @@ material = SubResource("ShaderMaterial_o6p2r")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4pm0o"]
 shader = ExtResource("1_4on5m")
+shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_x8y0d"]
 offsets = PackedFloat32Array(0.152256, 1)
@@ -66,6 +68,7 @@ material = SubResource("ShaderMaterial_qpjo4")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wioc"]
 shader = ExtResource("1_4on5m")
+shader_parameter/emitting = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dllrh"]
 resource_local_to_scene = true
@@ -82,6 +85,7 @@ material = SubResource("ShaderMaterial_dllrh")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_df82c"]
 shader = ExtResource("1_4on5m")
+shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_fdy0o"]
 colors = PackedColorArray(82.1608, 1, 1, 0.0784314, 1, 1, 1, 0.0784314)

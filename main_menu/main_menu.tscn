@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://kw4h7hokcf08"]
+[gd_scene format=3 uid="uid://kw4h7hokcf08"]
 
 [ext_resource type="Script" uid="uid://bkdhdk2pnagjr" path="res://main_menu/main_menu.gd" id="1_d3a7t"]
 [ext_resource type="Theme" uid="uid://c4nw1nrfaf1ad" path="res://general/base_theme.tres" id="1_oa53l"]
@@ -13,15 +13,15 @@ content_margin_bottom = 10.0
 font_size = 125
 font_color = Color(0, 0, 0, 1)
 
-[node name="MainMenu" type="Node3D"]
+[node name="MainMenu" type="Node3D" unique_id=983868242]
 script = ExtResource("1_d3a7t")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=352629652]
 autoplay = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=241253555]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=422213751]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.7, 0.7, 0.7, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1605165049]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,37 +38,37 @@ grow_vertical = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_oa53l")
 
-[node name="Vbox" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+[node name="Vbox" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1278719288]
 layout_mode = 2
 theme_override_constants/separation = 130
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/Vbox"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/Vbox" unique_id=2145686729]
 layout_mode = 2
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/Vbox/MarginContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/Vbox/MarginContainer" unique_id=91796246]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_4ucjh")
 
-[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Vbox/MarginContainer/PanelContainer"]
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Vbox/MarginContainer/PanelContainer" unique_id=1578073742]
 layout_mode = 2
 text = "Basket Multi"
 label_settings = SubResource("LabelSettings_whgls")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/Vbox"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/Vbox" unique_id=1993828343]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="PlayButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer"]
+[node name="PlayButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer" unique_id=1749485630]
 layout_mode = 2
 theme_type_variation = &"ButtonMenu"
 text = "Play"
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="CanvasLayer/MarginContainer/Vbox/VBoxContainer" unique_id=612984407]
 layout_mode = 2
 theme_type_variation = &"ButtonMenu"
 text = "Quit"
