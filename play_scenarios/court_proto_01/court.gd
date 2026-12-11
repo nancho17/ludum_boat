@@ -48,6 +48,8 @@ func _ready() -> void:
 		score_area.point_from_player.connect(on_point_scored)
 		score_area.point_from_bot.connect(on_bot_scored)
 	game_char.pressed_force.connect(player_interaction)
+	if game_char.has_signal(&"mouse_capture_toggle_requested"):
+		game_char.mouse_capture_toggle_requested.connect(request_mouse_capture_toggle)
 
 	set_gui()
 	set_timer_label()

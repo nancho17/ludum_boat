@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bogy47s251cdm"
-path.s3tc="res://.godot/imported/laespatial_normal.png-e2b287afd6b85586aab1b7f34c7b4021.s3tc.ctex"
+uid="uid://d1ptt5rv3t8a4"
+path.s3tc="res://.godot/imported/Ice001_1K-JPG_Roughness.jpg-b03b7ec092720628538e9bbbdb844cf3.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://play_scenarios/court_01/laespatial_normal.png"
-dest_files=["res://.godot/imported/laespatial_normal.png-e2b287afd6b85586aab1b7f34c7b4021.s3tc.ctex"]
+source_file="res://play_scenarios/ice_baby_03/icetest/Ice001_1K-JPG/Ice001_1K-JPG_Roughness.jpg"
+dest_files=["res://.godot/imported/Ice001_1K-JPG_Roughness.jpg-b03b7ec092720628538e9bbbdb844cf3.s3tc.ctex"]
 
 [params]
 
@@ -22,12 +22,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://play_scenarios/court_01/laespatial_normal.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

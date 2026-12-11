@@ -11,7 +11,7 @@ const NAME := &"shots"
 const MAX_FRAMES := 150
 
 func run(h) -> void:
-	var scenario: Node = h.load_scenario("res://play_scenarios/court_01/court_01.tscn")
+	var scenario: Node = h.load_scenario("res://play_scenarios/court_proto_01/court_proto_01.tscn")
 	h.expect(scenario != null, "no se pudo cargar court_01")
 	h.expect(h.player != null, "court_01 sin game_char (prop del root)")
 	h.expect(h.ball != null, "court_01 sin ball (prop del root)")

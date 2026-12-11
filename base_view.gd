@@ -15,6 +15,7 @@ signal did_show
 signal base_change_screen_signal(index:screens)
 signal data_from_stage(data:Dictionary)
 signal get_data_from_main()
+signal mouse_capture_toggle_requested
 
 var duration := 1.0
 
@@ -27,6 +28,10 @@ func set_data_from_main(data:Dictionary) -> void:
 ## Pide a main.gd que cambie de pantalla.
 func go_to(screen: screens) -> void:
 	base_change_screen_signal.emit(screen)
+
+## Pide a main.gd alternar la captura del mouse (solo aplica en play).
+func request_mouse_capture_toggle() -> void:
+	mouse_capture_toggle_requested.emit()
 
 func prepare_to_hide() -> void:
 	did_prepare_to_hide.emit()

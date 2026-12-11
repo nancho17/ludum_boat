@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://qr55mculem34"
-path="res://.godot/imported/Ice002_1K-JPG.blend-02ebdf5e239fd5dd6eff8c27c0e056bf.scn"
+uid="uid://djjw12er86q6q"
+path="res://.godot/imported/Ice001_1K-JPG.blend-f9b44826141687c568a01d6f053b8462.scn"
 
 [deps]
 
-source_file="res://play_scenarios/ice_baby_04/icetest/Ice002_1K-JPG/Ice002_1K-JPG.blend"
-dest_files=["res://.godot/imported/Ice002_1K-JPG.blend-02ebdf5e239fd5dd6eff8c27c0e056bf.scn"]
+source_file="res://play_scenarios/ice_baby_03/icetest/Ice001_1K-JPG/Ice001_1K-JPG.blend"
+dest_files=["res://.godot/imported/Ice001_1K-JPG.blend-f9b44826141687c568a01d6f053b8462.scn"]
 
 [params]
 

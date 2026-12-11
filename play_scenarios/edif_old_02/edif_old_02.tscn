@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://ce72qflh8f7t3"]
+[gd_scene format=3 uid="uid://d3edifold02sc"]
 
-[ext_resource type="Script" uid="uid://c07jjnlm12pie" path="res://play_scenarios/court_01/court.gd" id="1_mctva"]
+[ext_resource type="Script" uid="uid://c07jjnlm12pie" path="res://play_scenarios/court_proto_01/court.gd" id="1_mctva"]
 [ext_resource type="Environment" uid="uid://i18reu5ancuj" path="res://general/env/court_enviroment.tres" id="2_ghhgp"]
 [ext_resource type="PackedScene" uid="uid://cl7qlibeexmw2" path="res://general/game_char/game_char.tscn" id="3_game_char"]
 [ext_resource type="Shader" uid="uid://hplknvfbihej" path="res://play_scenarios/grid_protos.gdshader" id="3_x2ypo"]
 [ext_resource type="PackedScene" uid="uid://mfjr7cirxehk" path="res://general/basket_ball/basket_pupet.tscn" id="4_mubyh"]
-[ext_resource type="Script" uid="uid://bq8qyxu3o7c8r" path="res://play_scenarios/court_01/score_area.gd" id="7_35tw5"]
+[ext_resource type="Script" uid="uid://bq8qyxu3o7c8r" path="res://play_scenarios/court_proto_01/score_area.gd" id="7_35tw5"]
 [ext_resource type="PackedScene" uid="uid://drdq25mb37rcp" path="res://general/bot/bot.tscn" id="8_bot"]
 [ext_resource type="Shader" uid="uid://ck7yf1aqojvyl" path="res://general/env/portal_surface.gdshader" id="9_psrf"]
 
@@ -211,6 +211,14 @@ shader_parameter/rim_strength = 0.2
 shader_parameter/rim_tint = 0.35
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_u06aa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plantita"]
+albedo_color = Color(0.28, 0.46, 0.24, 1)
+roughness = 0.8
+
+[sub_resource type="PrismMesh" id="PrismMesh_plantita"]
+material = SubResource("StandardMaterial3D_plantita")
+size = Vector3(1.2, 1.6, 1.2)
 
 [node name="Basket_field" type="Node3D" unique_id=1227474444 node_paths=PackedStringArray("ball", "ball_spawn", "score_area", "game_char")]
 script = ExtResource("1_mctva")
@@ -460,6 +468,18 @@ surface_material_override/0 = SubResource("ShaderMaterial_k11jl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnviromentStatic/StaticBody3D" unique_id=655303012]
 shape = SubResource("WorldBoundaryShape3D_u06aa")
+
+[node name="plantita" type="MeshInstance3D" parent="EnviromentStatic" unique_id=1840219301 groups=["plantita"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.8, -8.2)
+mesh = SubResource("PrismMesh_plantita")
+metadata/tag = "plantita"
+
+[node name="TagPlantita" type="Label3D" parent="EnviromentStatic/plantita" unique_id=1840219302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+billboard = 1
+text = "plantita"
+font_size = 48
+outline_size = 10
 
 [node name="Cameras" type="Node3D" parent="." unique_id=1008974879]
 

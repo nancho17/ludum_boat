@@ -21,7 +21,7 @@ Referencia rápida por carpetas — el árbol real manda.
 ```
 main.gd / base_view.gd   # flujo de pantallas: menu -> play -> summary
 main_menu/               # menu principal
-play_scenarios/court_01/ # cancha (escena de juego)
+play_scenarios/          # escenarios ordenados: court_proto_01, edif_old_02, ice_baby_03
 summary/                 # pantalla final del partido
 general/                 # codigo compartido: wrapper del jugador, bot, fisicas (pelota), env, score
 characters/              # rigs y escenas base de personajes

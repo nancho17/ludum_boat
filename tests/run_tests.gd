@@ -17,6 +17,7 @@ const LAB_SCENE := preload("res://tests/test_lab.tscn")
 const CASES: Array = [
 	preload("res://tests/cases/smoke_lab.gd"),
 	preload("res://tests/cases/actor_contract.gd"),
+	preload("res://tests/cases/screen_flow_mouse.gd"),
 	preload("res://tests/cases/steal.gd"),
 	preload("res://tests/cases/trail.gd"),
 	preload("res://tests/cases/shots.gd"),

@@ -135,7 +135,7 @@ spec += fresnel4(N,V) * rimmask * rimboost * ambient * saturate(dot(N, (0,0,1)))
   la mugre es una máscara, no una tinta).
 - **Hielo (`icesurface`/`proto_ice`)**: fresnel warp + refracción interior con blur +
   `fresnel_bump_strength`. Valores en §3; va para el backlog `OPEN ICE` sobre
-  `play_scenarios/ice_baby_04/icetest/DepthIce_v2.gdshader`.
+  `play_scenarios/ice_baby_03/icetest/DepthIce_v2.gdshader`.
 - **Pantallas (`monitorscreen_dx9.cpp`)**: tinte + scroll para monitores diegéticos.
   Útil para el HUD en el mundo de `ARCHIVE ARENA`.
 - **Eye glint (`eyeglint_dx9.cpp`)**: glint especular barato sobre el ojo (sprite
@@ -170,7 +170,7 @@ spec += fresnel4(N,V) * rimmask * rimboost * ambient * saturate(dot(N, (0,0,1)))
 - `general/env/portal_surface.gdshader` — "superficie Source": wrap diffuse + fresnel
   por rangos + variación detail en albedo/roughness + rim. Primer vistazo del
   lenguaje de materiales traducido.
-- Aplicado en `play_scenarios/court_01/court_01.tscn` SOLO a `Panel` (tablero
+- Aplicado en `play_scenarios/court_proto_01/court_proto_01.tscn` y `play_scenarios/edif_old_02/edif_old_02.tscn` SOLO a `Panel` (tablero
   blanco) y `Ring` (aro metálico), que estaban sin material.
 - Verificación visual sin tocar el juego: `general/env/lookdev_surface.tscn` +
   `general/env/lookdev_capture.gd` (corre `godot --path . -s res://general/env/

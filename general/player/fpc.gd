@@ -7,7 +7,10 @@ class_name FirstPersonController
 ## Costura (BASKET_PLAN.md): el juego habla con el wrapper
 ## general/game_char/game_char.gd, nunca con los nodos internos del cuerpo.
 ## Este controlador expone get_head() y get_camera() para que el wrapper
-## apunte sin tocar el árbol.
+## apunte sin tocar el árbol. La captura del mouse la administra main.gd:
+## este nodo nunca escribe Input.mouse_mode, solo emite solicitud con Escape.
+
+signal mouse_capture_toggle_requested
 
 @export_group("Movimiento")
 ## velocidad de caminata (m/s)
@@ -32,7 +35,6 @@ class_name FirstPersonController
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	# La rotación inicial del body vive en la cabeza: el body queda a eje cero.
 	if head != null:
 		head.rotation.y = rotation.y
@@ -48,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look(event.relative)
 	elif event.is_action_pressed(&"ui_cancel"):
-		_toggle_mouse_capture()
+		mouse_capture_toggle_requested.emit()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -71,9 +73,3 @@ func _look(relative: Vector2) -> void:
 	head.rotation_degrees.x = clampf(
 		head.rotation_degrees.x - relative.y * mouse_sensitivity,
 		-max_pitch_degrees, max_pitch_degrees)
-
-func _toggle_mouse_capture() -> void:
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	else:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

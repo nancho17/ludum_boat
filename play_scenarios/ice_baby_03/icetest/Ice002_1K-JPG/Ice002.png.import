@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtkfy6q7yqxaq"
-path="res://.godot/imported/Ice001_1K-JPG_NormalDX.jpg-ff2f00812f1ce8fc045575aec3bf059d.ctex"
+uid="uid://cg188j38e8ohr"
+path="res://.godot/imported/Ice002.png-12de5fedd7b6d6e5f586f42538011fd7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://play_scenarios/ice_baby_04/icetest/Ice001_1K-JPG/Ice001_1K-JPG_NormalDX.jpg"
-dest_files=["res://.godot/imported/Ice001_1K-JPG_NormalDX.jpg-ff2f00812f1ce8fc045575aec3bf059d.ctex"]
+source_file="res://play_scenarios/ice_baby_03/icetest/Ice002_1K-JPG/Ice002.png"
+dest_files=["res://.godot/imported/Ice002.png-12de5fedd7b6d6e5f586f42538011fd7.ctex"]
 
 [params]
 

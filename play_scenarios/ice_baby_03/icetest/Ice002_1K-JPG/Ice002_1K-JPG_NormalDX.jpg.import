@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjbca88ah5jgx"
-path.s3tc="res://.godot/imported/Ice001_1K-JPG_Color.jpg-80794dfaac377ee0a395d548a2dd4fb3.s3tc.ctex"
+uid="uid://xm7ofivfymh7"
+path.s3tc="res://.godot/imported/Ice002_1K-JPG_NormalDX.jpg-4be775aa0aed6fa6097926117e25cc2b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://play_scenarios/ice_baby_04/icetest/Ice001_1K-JPG/Ice001_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/Ice001_1K-JPG_Color.jpg-80794dfaac377ee0a395d548a2dd4fb3.s3tc.ctex"]
+source_file="res://play_scenarios/ice_baby_03/icetest/Ice002_1K-JPG/Ice002_1K-JPG_NormalDX.jpg"
+dest_files=["res://.godot/imported/Ice002_1K-JPG_NormalDX.jpg-4be775aa0aed6fa6097926117e25cc2b.s3tc.ctex"]
 
 [params]
 
@@ -22,7 +22,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

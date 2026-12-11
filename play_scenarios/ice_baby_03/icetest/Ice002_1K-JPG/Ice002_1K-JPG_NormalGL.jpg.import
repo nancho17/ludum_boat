@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djvdk3d4t8x5g"
-path.s3tc="res://.godot/imported/Ice002_1K-JPG_NormalGL.jpg-d408a57f7871989d57cba7063b3d93ed.s3tc.ctex"
+path.s3tc="res://.godot/imported/Ice002_1K-JPG_NormalGL.jpg-42f8e74f94fb8e299d6b38f4ef0cd34c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://play_scenarios/ice_baby_04/icetest/Ice002_1K-JPG/Ice002_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/Ice002_1K-JPG_NormalGL.jpg-d408a57f7871989d57cba7063b3d93ed.s3tc.ctex"]
+source_file="res://play_scenarios/ice_baby_03/icetest/Ice002_1K-JPG/Ice002_1K-JPG_NormalGL.jpg"
+dest_files=["res://.godot/imported/Ice002_1K-JPG_NormalGL.jpg-42f8e74f94fb8e299d6b38f4ef0cd34c.s3tc.ctex"]
 
 [params]
 
@@ -27,7 +27,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://play_scenarios/ice_baby_04/icetest/Ice002_1K-JPG/Ice002_1K-JPG_NormalGL.jpg"
+roughness/src_normal="res://play_scenarios/ice_baby_03/icetest/Ice002_1K-JPG/Ice002_1K-JPG_NormalGL.jpg"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

@@ -11,6 +11,7 @@ extends Node3D
 ##   E         -> robo.
 
 signal pressed_force(gameplay_force: float)
+signal mouse_capture_toggle_requested
 
 const MAX_TIME_FORCE := 3.0
 
@@ -47,9 +48,14 @@ var _direct_shot_queued: bool = false
 func _ready() -> void:
 	left_mesh_material = char_rig.left_mesh.get_active_material(0)
 	char_controlable.ball = basket_pupet
+	if body != null:
+		body.mouse_capture_toggle_requested.connect(_on_body_mouse_capture_toggle_requested)
 	var camera := body.get_camera()
 	if camera != null:
 		camera.current = true
+
+func _on_body_mouse_capture_toggle_requested() -> void:
+	mouse_capture_toggle_requested.emit()
 
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("action_1"):
