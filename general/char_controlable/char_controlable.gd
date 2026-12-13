@@ -26,7 +26,7 @@ signal steal_started(direction: Vector3)
 @export_group("Refs")
 ## cuerpo que se mueve; necesita la property `velocity` (CharacterBody3D)
 @export var body: CharacterBody3D
-## la pelota (general/physics/phisic_link_body.gd)
+## la pelota (general/basket_ball/basket_pupet.gd)
 @export var ball: RigidBody3D
 ## mano / punto donde se lleva la pelota
 @export var holder: Marker3D
@@ -88,7 +88,7 @@ func release_ball() -> void:
 		ball.released()
 		ball_released.emit()
 
-## Tira la pelota a un punto con la velocidad dada (phisic_link_body resuelve
+## Tira la pelota a un punto con la velocidad dada (PhisicLinkBody resuelve
 ## la parábola). No hace nada si este personaje no tiene la pelota.
 func shoot_to(target: Vector3, speed: float) -> void:
 	if not has_ball():

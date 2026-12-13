@@ -1,4 +1,5 @@
 extends RigidBody3D
+class_name PhisicLinkBody
 
 @export var to_follow: Node3D
 @export var to_rotate_order: Node3D
@@ -15,15 +16,6 @@ extends RigidBody3D
 @export_group("Velocity Based")
 @export var follow_speed: float = 10.0
 @export var velocity_smoothing: float = 0.1
-
-# Details and Particles
-@onready var ball_player_trail: GPUTrail3D = $BallPlayerTrail
-@onready var ball_common_trail: GPUTrail3D = $BallCommonTrail
-@onready var ball_fire: GPUTrail3D = $BallFire
-@onready var ball_smoke: GPUTrail3D = $BallSmoke
-@onready var fire_on_fire_particle: GPUParticles3D = $MeshInstance3D/FireOnFireParticle
-
-
 
 var colide_activation : bool = false
 
@@ -51,11 +43,6 @@ enum FollowMethod {
 }
 func _ready() -> void:
 	body_entered.connect(collided_to_thing)
-
-func on_fire() -> void:
-	fire_on_fire_particle.visible = true
-	ball_fire.visible = true
-	ball_smoke.visible = true
 
 func collided_to_thing(body:Node) -> void:
 	if colide_activation:

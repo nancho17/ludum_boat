@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://mfjr7cirxehk"]
 
-[ext_resource type="Script" uid="uid://cuhv5bogqm7r" path="res://general/physics/phisic_link_body.gd" id="1_eplo1"]
+[ext_resource type="Script" uid="uid://c2t4x0a2hkhm2" path="res://general/basket_ball/basket_pupet.gd" id="1_eplo1"]
 [ext_resource type="Shader" uid="uid://hplknvfbihej" path="res://play_scenarios/grid_protos.gdshader" id="2_uvf8c"]
 [ext_resource type="Texture2D" uid="uid://yjqf180bpwbt" path="res://trailprarticles/Line3.png" id="3_nfvuc"]
-[ext_resource type="Shader" uid="uid://c1fmxn6dhbiko" path="res://addons/GPUTrail/shaders/trail.gdshader" id="4_f4lxk"]
-[ext_resource type="Shader" uid="uid://shewa7b82vrs" path="res://addons/GPUTrail/shaders/trail_draw_pass.gdshader" id="5_cy1ih"]
+[ext_resource type="Shader" uid="uid://bdesyr75w77ie" path="res://addons/GPUTrail/shaders/trail.gdshader" id="4_f4lxk"]
+[ext_resource type="Shader" uid="uid://cd55ebqtc2i8h" path="res://addons/GPUTrail/shaders/trail_draw_pass.gdshader" id="5_cy1ih"]
 [ext_resource type="Texture2D" uid="uid://ct31fhxvcragr" path="res://addons/GPUTrail/defaults/curve.tres" id="6_aksfi"]
-[ext_resource type="Script" uid="uid://bvv6daptke4sp" path="res://addons/GPUTrail/GPUTrail3D.gd" id="8_c2qti"]
+[ext_resource type="Script" uid="uid://dxy35spl7gbkh" path="res://addons/GPUTrail/GPUTrail3D.gd" id="8_c2qti"]
 [ext_resource type="Texture2D" uid="uid://c0unl8gecdlj8" path="res://trailprarticles/T_VFX_N41.PNG" id="9_ye36m"]
 [ext_resource type="Texture2D" uid="uid://crk6pkb7e5rwc" path="res://addons/GPUTrail/defaults/texture.tres" id="10_fqbrn"]
-[ext_resource type="Script" uid="uid://sob0jm1x0wn5" path="res://general/basket_ball/ball_trail.gd" id="11_trail"]
+[ext_resource type="Script" uid="uid://sob0jm1x0wn5" path="res://general/basket_ball/ball_trail_controller.gd" id="11_trail"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_m1gj3"]
 friction = 0.81
@@ -111,7 +111,6 @@ size = Vector2(0.1, 0.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_prmn2"]
 shader = ExtResource("4_f4lxk")
-shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_jhh3o"]
 interpolation_mode = 2
@@ -134,6 +133,8 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("5_cy1ih")
 shader_parameter/tex = SubResource("GradientTexture2D_cgq3t")
+shader_parameter/mask_strength = 1.0
+shader_parameter/uv_offset = Vector2(0, 0)
 shader_parameter/color_ramp = SubResource("GradientTexture1D_glqbe")
 shader_parameter/curve = ExtResource("6_aksfi")
 shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
@@ -144,7 +145,6 @@ material = SubResource("ShaderMaterial_o6p2r")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_en4it"]
 shader = ExtResource("4_f4lxk")
-shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_x8y0d"]
 offsets = PackedFloat32Array(0.152256, 1)
@@ -166,6 +166,8 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("5_cy1ih")
 shader_parameter/tex = ExtResource("9_ye36m")
+shader_parameter/mask_strength = 1.0
+shader_parameter/uv_offset = Vector2(0, 0)
 shader_parameter/color_ramp = SubResource("GradientTexture1D_2tdmn")
 shader_parameter/curve = SubResource("CurveTexture_3augs")
 shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
@@ -176,13 +178,14 @@ material = SubResource("ShaderMaterial_qpjo4")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ppiot"]
 shader = ExtResource("4_f4lxk")
-shader_parameter/emitting = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dllrh"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("5_cy1ih")
 shader_parameter/tex = ExtResource("9_ye36m")
+shader_parameter/mask_strength = 1.0
+shader_parameter/uv_offset = Vector2(0, 0)
 shader_parameter/color_ramp = ExtResource("10_fqbrn")
 shader_parameter/curve = ExtResource("6_aksfi")
 shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
@@ -194,7 +197,6 @@ material = SubResource("ShaderMaterial_dllrh")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ca4cu"]
 shader = ExtResource("4_f4lxk")
-shader_parameter/emitting = true
 
 [sub_resource type="Gradient" id="Gradient_fdy0o"]
 colors = PackedColorArray(82.1608, 1, 1, 0.0784314, 1, 1, 1, 0.0784314)
@@ -202,72 +204,47 @@ colors = PackedColorArray(82.1608, 1, 1, 0.0784314, 1, 1, 1, 0.0784314)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_op72l"]
 gradient = SubResource("Gradient_fdy0o")
 
+[sub_resource type="Curve" id="Curve_nfvuc"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_j1ftc"]
+curve = SubResource("Curve_nfvuc")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t28yf"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("5_cy1ih")
 shader_parameter/tex = ExtResource("3_nfvuc")
+shader_parameter/mask_strength = 1.0
+shader_parameter/uv_offset = Vector2(0, 0)
 shader_parameter/color_ramp = SubResource("GradientTexture1D_op72l")
-shader_parameter/curve = ExtResource("6_aksfi")
+shader_parameter/curve = SubResource("CurveTexture_j1ftc")
 shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 shader_parameter/flags = 44
 
 [sub_resource type="QuadMesh" id="QuadMesh_r73gr"]
 material = SubResource("ShaderMaterial_t28yf")
 
-[sub_resource type="Animation" id="Animation_nfvuc"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_f4lxk"]
-resource_name = "sasdas"
-length = 2.9666667
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.45, 2.9666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 1, 0), Vector3(0, 0.110316455, 0), Vector3(0, -0.4392863, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_cy1ih"]
-_data = {
-&"RESET": SubResource("Animation_nfvuc"),
-&"sasdas": SubResource("Animation_f4lxk")
-}
-
 [node name="BasketPupet" type="RigidBody3D" unique_id=1676159570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_m1gj3")
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_eplo1")
+follow_method = null
 arrival_distance = 0.2
 follow_force = 500.0
 max_follow_force = 80.0
+damping_factor = null
+follow_speed = null
+velocity_smoothing = null
 metadata/_edit_group_ = true
 
-[node name="BallTrailController" type="Node3D" parent="." unique_id=312980001 node_paths=PackedStringArray("trail")]
+[node name="BallTrailController" type="Node3D" parent="." unique_id=312980001 node_paths=PackedStringArray("trail", "fire_particle", "ball_fire", "ball_smoke")]
 script = ExtResource("11_trail")
 trail = NodePath("../BallPlayerTrail")
+fire_particle = NodePath("../MeshInstance3D/FireOnFireParticle")
+ball_fire = NodePath("../BallFire")
+ball_smoke = NodePath("../BallSmoke")
 
 [node name="BallSt2" type="Marker3D" parent="." unique_id=36708322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016239405, 0, 0)
@@ -301,6 +278,7 @@ visibility_aabb = AABB(-4.03711, -17.1062, -4, 8, 34.9077, 8)
 process_material = SubResource("ShaderMaterial_prmn2")
 draw_pass_1 = SubResource("QuadMesh_xh4qu")
 script = ExtResource("8_c2qti")
+length_seconds = 3.3333333333333335
 texture = SubResource("GradientTexture2D_cgq3t")
 color_ramp = SubResource("GradientTexture1D_glqbe")
 curve = ExtResource("6_aksfi")
@@ -320,6 +298,7 @@ visibility_aabb = AABB(-4.03711, -6.48762, -4, 8, 13.6705, 8)
 process_material = SubResource("ShaderMaterial_en4it")
 draw_pass_1 = SubResource("QuadMesh_wybpu")
 script = ExtResource("8_c2qti")
+length_seconds = inf
 texture = ExtResource("9_ye36m")
 color_ramp = SubResource("GradientTexture1D_2tdmn")
 curve = SubResource("CurveTexture_3augs")
@@ -340,6 +319,7 @@ process_material = SubResource("ShaderMaterial_ppiot")
 draw_pass_1 = SubResource("QuadMesh_md672")
 script = ExtResource("8_c2qti")
 length = 30
+length_seconds = inf
 texture = ExtResource("9_ye36m")
 color_ramp = ExtResource("10_fqbrn")
 curve = ExtResource("6_aksfi")
@@ -361,14 +341,9 @@ process_material = SubResource("ShaderMaterial_ca4cu")
 draw_pass_1 = SubResource("QuadMesh_r73gr")
 script = ExtResource("8_c2qti")
 length = 30
+length_seconds = inf
 texture = ExtResource("3_nfvuc")
 color_ramp = SubResource("GradientTexture1D_op72l")
-curve = ExtResource("6_aksfi")
+curve = SubResource("CurveTexture_j1ftc")
 billboard = true
 _defaults_have_been_set = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2143073811]
-libraries/ = SubResource("AnimationLibrary_cy1ih")
-
-[connection signal="grabbed" from="." to="BallTrailController" method="_on_grabbed"]
-[connection signal="launched" from="." to="BallTrailController" method="_on_launched"]

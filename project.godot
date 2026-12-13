@@ -22,7 +22,7 @@ DialogueManager="*uid://c3rodes2l3gxb"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/effekseer/plugin.cfg")
+enabled=PackedStringArray("res://addons/GPUTrail/plugin.cfg")
 
 [file_customization]
 
